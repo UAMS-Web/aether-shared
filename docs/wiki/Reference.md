@@ -1,4 +1,4 @@
-Written against v1.4.0.
+Written against the unreleased `main`.
 
 <What this area is for.>
 
@@ -9,7 +9,7 @@ Written against v1.4.0.
 ## Example
 
 ```php
-// config/statamic-addon-template.php
+// config/aether-shared.php
 return [
     'some_key' => 'value',
 ];
