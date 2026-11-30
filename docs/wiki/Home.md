@@ -1,12 +1,12 @@
-Replace this paragraph with what the add-on does and who it is for.
+Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It has no features yet, so the pages below are placeholders until the first shared piece lands.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/statamic-addon-template#readme) keeps an overview, the requirements and installation.
+This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-shared#readme) keeps an overview, the requirements and installation.
 
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+Each page below is a skeleton for one page shape the `github-wiki` skill describes. Fill each one in when its subject exists, and keep Home, the sidebar and the footer listing the same pages under the same labels.
 
 ## Getting started
 
-- [Installation (README)](https://github.com/UAMS-Web/statamic-addon-template#installation): add the package to a Statamic install.
+- [Installation (README)](https://github.com/UAMS-Web/aether-shared#installation): add the package to a Statamic install.
 - [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
 
 ## Guides

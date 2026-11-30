@@ -26,12 +26,12 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ---
 
-## 2026-10-14: Started from the add-on template (repository setup)
+## 2026-11-29: Named the package `aether-shared` (UAMS-Web/aether-shared#1)
 
-**Decision.** This repository started from `UAMS-Web/statamic-addon-template`. It carries no synced files (`.agents/`, `.claude/`, `.cursor/`) and no `LICENSE`, and `composer.json` has no `license` field.
+**Decision.** The package is `uams-web/aether-shared` with the namespace `UAMSWeb\Aether\Shared`, and the config handle and publish tag are `aether-shared`. `mutate: false` stays in `ci.yml` until the add-on has code. The repository carries no `LICENSE`, and `composer.json` has no `license` field.
 
-**Why.** The shared rules and skills reach a repository by onboarding it to the sync in `UAMS-Web/uams-claude-skills`, not by copying a snapshot that goes stale. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** The package is the shared home for fields and utilities used by more than one Aether add-on (`UAMS-Web/uams-statamic#1646`), so it sits under the `UAMSWeb\Aether\` ecosystem prefix. With no code in `src/`, the mutation pass would create no mutants and fail on a push to `main`. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
 
-**Rejected.** Snapshotting the synced files into the template: every new add-on would begin with a stale copy that conflicts with its first sync pull request. Copying a license from an existing add-on: legal has not decided which license applies.
+**Rejected.** A `UAMSWeb\Aether\<Family>\Shared` level: no second package shares a family with this one. Keeping the config file under the template name: the handle must follow the package name. Copying a license from an existing add-on: legal has not decided which license applies.
 
-**Companion.** `UAMS-Web/uams-statamic#261`.
+**Companion.** `UAMS-Web/aether-shared#1`.
