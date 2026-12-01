@@ -40,7 +40,7 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 **Decision.** Remote CI runs here as it does in every public add-on: no repository variable sets `RUN_REMOTE_CI`, and the organization's `RUN_REMOTE_CI=false` is scoped to private repositories, so it does not reach this one.
 
-**Why.** Before this entry, `ci.yml` and the three other workflows had no run on any ref, so no required check had ever reported. A manual dispatch of `ci.yml` on `main` ran the whole chain and passed, which shows the workflows are valid and permitted. Public repositories use no billed minutes, so the budget switch has nothing to save here.
+**Why.** From creation until 2026-12-01, `ci.yml` and the three other workflows started no run on a push or a pull request, so no required check had reported. Actions was not enabled on the repository, and a manual dispatch of `ci.yml` on `main` ran the whole chain and passed. Once Actions was set to allow all actions and reusable workflows, a push to a pull request started `CI`, `Attribution footer` and `Closing keywords` and all three passed. Public repositories use no billed minutes, so the budget switch has nothing to save here.
 
 **Rejected.** Setting `RUN_REMOTE_CI=false` on this repository: it would leave the required checks reporting success on skipped jobs. Changing the organization variable: not this repository's decision.
 
