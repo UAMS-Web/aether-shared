@@ -14,7 +14,36 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        // Names that cannot be reworded: PHP tokenizer constants (T_NULLSAFE_OBJECT_OPERATOR,
+        // T_ENCAPSED_AND_WHITESPACE, T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG) and a function name
+        // (scanForAssertNarrowings), none of which prose can respell.
+        {
+            "filename": "scripts/check-parallel-safe-tests.php",
+            "words": ["ENCAPSED", "NULLSAFE", "VARARG", "Narrowings", "narrowings"]
+        },
+        // A function name (ungatedJobs) the test imports and calls.
+        {
+            "filename": "scripts/remote-ci-gate.test.mjs",
+            "words": ["ungated"]
+        },
+        // Composer package names of two sites named in an example, and a PHP string escape
+        // (a backslash n before paratest) that cspell reads as one word.
+        {
+            "filename": "scripts/check-slowest-class.php",
+            "words": ["mitydigital", "sitemapamic", "nparatest"]
+        },
+        // Statamic's term for a field type, in a comment about the Control Panel.
+        {
+            "filename": "resources/js/cp.js",
+            "words": ["fieldtypes"]
+        },
+        // The Flysystem package name, in a setup comment.
+        {
+            "filename": ".github/actions/setup/action.yml",
+            "words": ["flysystem"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
