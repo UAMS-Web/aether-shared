@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Setting `RUN_REMOTE_CI=false` on this repository: it would leave the required checks reporting success on skipped jobs. Changing the organization variable: not this repository's decision.
 
 **Companion.** `UAMS-Web/aether-shared#6`.
+
+## 2026-12-01: The asset credit layer moves here with the IPTC resolver (UAMS-Web/aether-shared#27)
+
+**Decision.** The asset credit pipeline layer lives in this package: `AugmentedAssetHook`, `ProvidesComputedCreditText`, `ComputesAssetCreditText`, `ComputesAssetIptcDigitalSourceValues` and `GenericAugmentedAssetWithCredit` under `UAMSWeb\Aether\Shared\Assets`, with `CreditTextResolver` beside them and `IptcDigitalSourceValueResolver` under `UAMSWeb\Aether\Shared\Iptc`. This package requires `uams-web/aether-enums` (`>=0.1 <1.0`), which the resolver reads. `registerPipelineHook` takes the asset classes to hook as an argument and defaults to Statamic's `Asset` plus the Eloquent driver's `Asset` when that driver is installed, so the site passes its own subclass.
+
+**Why.** The news release asset classes move to `aether-posts` (UAMS-Web/aether-posts#30), and an augmented asset the site's fallback hook does not recognize as credit-aware is replaced by it, so the classes cannot depend on site-owned code. The traits call the IPTC resolver for `keys()` and every value method, so the layer cannot move without it. The credit resolver is small and self-contained.
+
+**Rejected.** Leaving the IPTC resolver in the site behind a contract the site binds: the traits would work only where the site binds it, and the resolver would be written twice or split. Naming the site's `App\Statamic\Eloquent\Assets\Asset` in the package: a package cannot name a host class.
+
+**Companion.** `UAMS-Web/aether-shared#27`.
