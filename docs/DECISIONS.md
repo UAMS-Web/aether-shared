@@ -35,3 +35,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** A `UAMSWeb\Aether\<Family>\Shared` level: no second package shares a family with this one. Keeping the config file under the template name: the handle must follow the package name. Copying a license from an existing add-on: legal has not decided which license applies.
 
 **Companion.** `UAMS-Web/aether-shared#1`.
+
+## 2026-12-01: Remote CI stays on for this repository (UAMS-Web/aether-shared#6)
+
+**Decision.** Remote CI runs here as it does in every public add-on: no repository variable sets `RUN_REMOTE_CI`, and the organization's `RUN_REMOTE_CI=false` is scoped to private repositories, so it does not reach this one.
+
+**Why.** Before this entry, `ci.yml` and the three other workflows had no run on any ref, so no required check had ever reported. A manual dispatch of `ci.yml` on `main` ran the whole chain and passed, which shows the workflows are valid and permitted. Public repositories use no billed minutes, so the budget switch has nothing to save here.
+
+**Rejected.** Setting `RUN_REMOTE_CI=false` on this repository: it would leave the required checks reporting success on skipped jobs. Changing the organization variable: not this repository's decision.
+
+**Companion.** `UAMS-Web/aether-shared#6`.
