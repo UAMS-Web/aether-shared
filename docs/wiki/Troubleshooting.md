@@ -1,22 +1,27 @@
-Written against the unreleased `main`.
+Written against v0.1.0.
 
-One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
+One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
-- [A symptom as the reader meets it](#a-symptom-as-the-reader-meets-it)
+- [Composer cannot find the package](#composer-cannot-find-the-package)
+- [The package is missing from the Control Panel](#the-package-is-missing-from-the-control-panel)
 - [Fixed](#fixed)
 
-## A symptom as the reader meets it
+## Composer cannot find the package
 
-The page does <what the reader sees>, and the log holds:
+`composer require uams-web/aether-shared` reports that no matching package was found.
 
-```text
-local.ERROR: <the exact message>
-```
+**Cause:** the package is not on Packagist yet, so Composer has nowhere to look it up unless a repository is configured.
 
-**Cause:** <why it happens.>
+**Fix:** add a path repository that points at a checkout of the package, then require it, as [the development guide](https://github.com/UAMS-Web/aether-shared/blob/main/docs/DEVELOPMENT.md) shows.
 
-**Fix:** <what to change.>
+## The package is missing from the Control Panel
+
+The install requires the package, but `/cp/addons` does not list it.
+
+**Cause:** the package was installed but its service provider was never registered, usually because package discovery did not run after the install.
+
+**Fix:** run `php artisan package:discover`, confirm `uams-web/aether-shared` appears in its output, and reload the Control Panel. If the package is missing from that output, check that Composer installed it (`composer show uams-web/aether-shared`). The [walkthrough](Walkthrough.md) lists the checks in order.
 
 ## Fixed
 
-Problems fixed in a release stay here, with the release that fixed them, instead of being deleted.
+Problems fixed in a release stay here, with the release that fixed them, instead of being deleted. None so far.
