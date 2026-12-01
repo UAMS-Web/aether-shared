@@ -1,25 +1,23 @@
-Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It has no features yet, so the pages below are placeholders until the first shared piece lands.
+Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It has no shared features yet: today it is a package that loads into a Statamic install and has nothing to configure, so these pages cover what exists and grow with each shared piece.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-shared#readme) keeps an overview, the requirements and installation.
-
-Each page below is a skeleton for one page shape the `github-wiki` skill describes. Fill each one in when its subject exists, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the documentation: a walkthrough, a task guide, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-shared#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-shared#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Walkthrough](Walkthrough.md): confirm the package loaded in a Statamic install.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Task guide](Task-guide.md): depend on the package from another add-on.
 
 ## Troubleshooting
 
-- [Troubleshooting](Troubleshooting.md): one entry per symptom, with its cause and fix.
+- [Troubleshooting](Troubleshooting.md): the package is missing from the install or the Control Panel.
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Reference](Reference.md): the namespace, the service provider, the configuration file and the Control Panel build.
 
 ## Project
 
