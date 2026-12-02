@@ -14,6 +14,7 @@ ampcode
 cntrl
 cweagans
 frontmatter
+iptc
 Larastan
 laravel
 Livewire
