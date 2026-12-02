@@ -1,6 +1,6 @@
-Written against v0.1.0.
+Written against v0.2.0.
 
-By the end of this page you will have confirmed that Aether Shared is installed in a Statamic install and loaded by it. The package has no features yet, so loading is the whole result; each shared piece that lands adds its own page.
+By the end of this page you will have confirmed that Aether Shared is installed in a Statamic install and loaded by it. Loading is the whole result here; the shared classes it provides are listed in the [Reference](Reference.md).
 
 It assumes the package is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-shared#installation)) in a Statamic 6 install, and that the commands run from that install's root.
 
