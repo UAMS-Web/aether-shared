@@ -1,4 +1,4 @@
-Written against v0.1.0.
+Written against v0.2.0.
 
 Another Aether add-on needs a field or utility that Aether Shared will hold, and should depend on the package instead of carrying its own copy.
 
@@ -6,9 +6,17 @@ Another Aether add-on needs a field or utility that Aether Shared will hold, and
 
 1. Require the package from the add-on's repository: `composer require uams-web/aether-shared`. The package is not on Packagist yet, so first add a path repository for it, as [the development guide](https://github.com/UAMS-Web/aether-shared/blob/main/docs/DEVELOPMENT.md) shows.
 2. Keep the constraint compatible with the package's floors: PHP 8.4 or later and Statamic 6.35 or later.
-3. Import shared classes from the `UAMSWeb\Aether\Shared` namespace. The package holds no classes besides its service provider yet, so there is nothing else to import until a shared piece is released.
+3. Import shared classes from the `UAMSWeb\Aether\Shared` namespace; the [Reference](Reference.md) lists them. The package requires `uams-web/aether-enums`, so Composer installs it alongside.
 4. Run the add-on's own tests with the package installed, and [check that the package loaded](Walkthrough.md) in a host install.
+
+## Registering a container-specific augmented asset
+
+Since v0.2.0. An add-on that gives one asset container its own augmented class, such as a news release container, registers it through `UAMSWeb\Aether\Shared\Assets\AugmentedAssetHook`:
+
+1. Make the class extend Statamic's `AugmentedAsset`, use the `ComputesAssetCreditText` and `ComputesAssetIptcDigitalSourceValues` traits, and implement `ProvidesComputedCreditText`.
+2. Register `AugmentedAssetHook::pipelineHook('<container handle>', YourClass::class)` with `AugmentedAssetHook::registerPipelineHook()`. Pass the asset classes to hook as the second argument when the application has its own subclass of the asset.
+3. A class that implements `ProvidesComputedCreditText` is kept whether it registers before or after the host's credit fallback. A class that does not implement it is replaced by the fallback when the fallback runs after it.
 
 ## Reference
 
-- [Reference](Reference.md): the namespace and the service provider this guide refers to.
+- [Reference](Reference.md): the namespace, the shared classes and the service provider this guide refers to.
