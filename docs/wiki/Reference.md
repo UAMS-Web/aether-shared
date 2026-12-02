@@ -19,6 +19,7 @@ Since v0.2.0. Each class keeps the behavior it had in the site it was moved from
 | `UAMSWeb\Aether\Shared\Modifiers\WhitespaceDelimitedWordMetrics` | Word counts and reading time that split on whitespace only. |
 | `UAMSWeb\Aether\Shared\Contracts\DepartmentHubOrganizationLookup` | Returns the `organizations` entry a site's department hub maps to, or null when the site is not a hub. Unbound, the site is treated as not a hub. |
 | `UAMSWeb\Aether\Shared\Contracts\DepartmentHubPeopleLookup` | Optional. Returns a hub organization's people. Unbound, a tag yields no people and shows no people zone. |
+| `UAMSWeb\Aether\Shared\Entries\EntryClassRegistry` | The entry class each collection's entries are built as. An add-on calls `register()` for the collection it owns from its provider's `register()`; the host reads `classFor()` and `classes()`. A collection with no registration keeps Statamic's own entry. |
 | `UAMSWeb\Aether\Shared\Assets\AugmentedAssetHook` | Builds and registers the `augmented` pipeline hooks for a container-specific class and for the credit fallback. |
 | `UAMSWeb\Aether\Shared\Assets\GenericAugmentedAssetWithCredit` | The fallback augmented asset that adds `credit_text` and the IPTC digital source keys. |
 | `UAMSWeb\Aether\Shared\Assets\Contracts\ProvidesComputedCreditText` | Marks an augmented asset class as credit-aware, so the fallback leaves it alone. |
