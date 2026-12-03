@@ -38,6 +38,25 @@
             "filename": "resources/js/cp.js",
             "words": ["fieldtypes"]
         },
+        // The moved page-builder fieldsets are copied unchanged from the site, so their handles and
+        // values keep the spelling they have there: the `uamsweb` handle prefix, Schema.org property
+        // names (contactpointoption, creativework), Bard toolbar button and alignment names, a
+        // Statamic field value (videographer), a place and an organization name (Morningside, NUCC) and
+        // an IPA pronunciation example.
+        {
+            "filename": "resources/fieldsets/*.yaml",
+            "words": [
+                "uamsweb", "contactpointoption", "creativework", "Morningside", "NUCC",
+                "aligncenter", "alignwide", "ultrawide", "horizontalrule", "orderedlist", "unorderedlist",
+                "removeformat", "strikethrough", "videographer", "Videographer", "təˈmeɪtoʊ"
+            ]
+        },
+        // Statamic's term for a set of fields, its directory name (`resources/fieldsets`) and the handle
+        // prefix of the moved fieldsets, in the test, the README and the wiki.
+        {
+            "filename": "{README.md,docs/wiki/*.md,tests/Integration/Fieldsets/*.php}",
+            "words": ["fieldsets", "Fieldsets", "uamsweb", "contactpointoption", "videographer"]
+        },
         // The Flysystem package name, in a setup comment.
         {
             "filename": ".github/actions/setup/action.yml",

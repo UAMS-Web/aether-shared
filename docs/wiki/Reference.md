@@ -6,8 +6,22 @@ What the package provides. It has no settings, tags, commands or permissions of 
 | --- | --- | --- |
 | Package name | `uams-web/aether-shared` | The name Composer requires. |
 | Namespace | `UAMSWeb\Aether\Shared`, mapped to `src/` | Where the shared classes live. |
-| Service provider | `UAMSWeb\Aether\Shared\ServiceProvider` | Registered by discovery through `extra.laravel.providers`. It registers the Control Panel build and nothing else. |
+| Service provider | `UAMSWeb\Aether\Shared\ServiceProvider` | Registered by discovery through `extra.laravel.providers`. It registers the Control Panel build, and Statamic serves the fieldsets in `resources/fieldsets` under the `aether-shared` namespace. |
 | Control Panel build | `resources/js/cp.js` and `resources/css/cp.css`, built into `resources/dist` | Loaded in the Control Panel. The built files are committed, because a Composer install does not run npm. |
+
+## Shared fieldsets
+
+Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and the site, use are served from `resources/fieldsets` under the `aether-shared` namespace, so a field is imported as `aether-shared::uamsweb_common_link.link_text`. Every field keeps the handle it had in the site, and only the namespace it is served under changes.
+
+| Fieldsets | Fields |
+| --- | --- |
+| `uamsweb_common` | Text, URL, icon, heading level, genre, subject matter, language and phonetic text, the Bard configurations, and `true_false`. |
+| `uamsweb_common_address`, `uamsweb_common_contact`, `uamsweb_common_link`, `uamsweb_common_map`, `uamsweb_common_block_footer_link` | Address, contact, link, map and footer link fields, and the groups built from them. |
+| `uamsweb_common_images`, `uamsweb_common_video`, `uamsweb_video_caption`, `uamsweb_audio_segment_local_file` | Image, logo, video, caption track and audio file fields. |
+| `uamsweb_common_fad`, `uamsweb_common_fad_hours` | Faculty and department directory fields and opening hours. |
+| `uamsweb_post_creator`, `uamsweb_post_creator_video`, `uamsweb_post_creator_roles_all`, `uamsweb_post_creator_roles_video`, `uamsweb_post_settings`, `uamsweb_post_video_segment` | Post creator, role, settings and video segment fields. |
+
+Two references are not rewritten, because their targets stay outside this package: `uamsweb_common.article_with_sets` names set fieldsets served by the page builder, people and tables add-ons, and `uamsweb_post_video_segment.digital_source_type` names `digital_source_type.digital_source_type_video` in the site. Neither add-on is required by this package, so the sets resolve only where those add-ons are installed.
 
 ## Shared classes
 
