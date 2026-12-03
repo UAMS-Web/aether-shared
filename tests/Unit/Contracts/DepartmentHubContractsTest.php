@@ -35,24 +35,34 @@ it('declares the organization lookup as one method taking a site handle and retu
         ->and((string) $method->getReturnType())->toBe('?'.Entry::class);
 });
 
-it('declares the people lookup as one method taking an organization entry and returning an entry collection', function (): void {
+it('declares the people lookup as the roster and leadership methods, each taking an organization entry and returning an entry collection', function (string $name): void {
     // Read the contract's methods
     $methods = new ReflectionClass(DepartmentHubPeopleLookup::class)->getMethods();
 
-    // Expect exactly the one roster method on an interface
+    // Expect exactly the roster and leadership methods on an interface
     expect(DepartmentHubPeopleLookup::class)->toBeInterface()
-        ->and($methods)->toHaveCount(1);
+        ->and(array_map(static fn (ReflectionMethod $method): string => $method->getName(), $methods))
+        ->toBe(['resolvePeople', 'resolveLeadership']);
 
     // Read the method's parameter and return type
-    $method = $methods[0];
+    $method = new ReflectionMethod(DepartmentHubPeopleLookup::class, $name);
     $parameter = $method->getParameters()[0];
 
-    // Pin the name, parameter and non-nullable return type
-    expect($method->getName())->toBe('resolvePeople')
-        ->and($method->getNumberOfParameters())->toBe(1)
+    // Pin the parameter and non-nullable return type
+    expect($method->getNumberOfParameters())->toBe(1)
         ->and($parameter->getName())->toBe('organization')
         ->and((string) $parameter->getType())->toBe(Entry::class)
         ->and((string) $method->getReturnType())->toBe(EntryCollection::class);
+})->with(['resolvePeople', 'resolveLeadership']);
+
+it('documents what the leadership method returns and what unbound means', function (): void {
+    // Read the leadership method's docblock
+    $doc = (string) new ReflectionMethod(DepartmentHubPeopleLookup::class, 'resolveLeadership')->getDocComment();
+
+    // Expect the leadership-only meaning, the empty case and the unbound behavior
+    expect($doc)->toContain('leadership role')
+        ->and($doc)->toContain('empty collection')
+        ->and($doc)->toContain('Unbound');
 });
 
 it('documents the unbound behavior of each contract', function (): void {
