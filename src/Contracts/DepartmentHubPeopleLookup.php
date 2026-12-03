@@ -29,4 +29,16 @@ interface DepartmentHubPeopleLookup
      * @return EntryCollection<int, Entry> The roster's `people` entries
      */
     public function resolvePeople(Entry $organization): EntryCollection;
+
+    /**
+     * The people who hold a mapped leadership role in an organization.
+     *
+     * An implementation returns only the `people` entries with a leadership role, a subset of
+     * `resolvePeople()`, or an empty collection when the organization has none. Unbound, the
+     * contract yields no leadership and the tag renders no leadership spine.
+     *
+     * @param  Entry  $organization  The organization returned by `DepartmentHubOrganizationLookup::organization()`
+     * @return EntryCollection<int, Entry> The leadership `people` entries
+     */
+    public function resolveLeadership(Entry $organization): EntryCollection;
 }
