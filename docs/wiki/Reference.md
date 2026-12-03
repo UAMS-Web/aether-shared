@@ -1,4 +1,4 @@
-Written against v0.3.0.
+Written against v0.4.0.
 
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
@@ -32,7 +32,7 @@ Since v0.2.0. Each class keeps the behavior it had in the site it was moved from
 | `UAMSWeb\Aether\Shared\Tags\TagParam` | `all()` returns tag parameters as a plain array, and `get()` reads one parameter by key, for both arrays and Statamic `Parameters` objects. |
 | `UAMSWeb\Aether\Shared\Modifiers\WhitespaceDelimitedWordMetrics` | Word counts and reading time that split on whitespace only. |
 | `UAMSWeb\Aether\Shared\Contracts\DepartmentHubOrganizationLookup` | Returns the `organizations` entry a site's department hub maps to, or null when the site is not a hub. Unbound, the site is treated as not a hub. |
-| `UAMSWeb\Aether\Shared\Contracts\DepartmentHubPeopleLookup` | Optional. Returns a hub organization's people. Unbound, a tag yields no people and shows no people zone. |
+| `UAMSWeb\Aether\Shared\Contracts\DepartmentHubPeopleLookup` | Optional. Returns a hub organization's people (`resolvePeople()`) and its leadership-only subset (`resolveLeadership()`, since v0.4.0). Unbound, a tag yields no people and shows no people zone or leadership spine. |
 | `UAMSWeb\Aether\Shared\Entries\EntryClassRegistry` | The entry class each collection's entries are built as. An add-on calls `register()` for the collection it owns from its provider's `register()`; the host reads `classFor()` and `classes()`. A collection with no registration keeps Statamic's own entry. |
 | `UAMSWeb\Aether\Shared\Assets\AugmentedAssetHook` | Builds and registers the `augmented` pipeline hooks for a container-specific class and for the credit fallback. |
 | `UAMSWeb\Aether\Shared\Assets\GenericAugmentedAssetWithCredit` | The fallback augmented asset that adds `credit_text` and the IPTC digital source keys. |
