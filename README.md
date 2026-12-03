@@ -1,6 +1,6 @@
 # Aether Shared
 
-Fields and utilities that more than one UAMS Aether Statamic add-on uses, kept in one package so each add-on depends on it instead of carrying its own copy. See [Requirements](#requirements) and [Installation](#installation). The package is tracked in [`UAMS-Web/uams-statamic#1646`](https://github.com/UAMS-Web/uams-statamic/issues/1646). It holds the tag parameter and word metrics helpers, the department hub contracts and the asset credit pipeline layer; [the wiki](https://github.com/UAMS-Web/aether-shared/wiki) lists them.
+Fields and utilities that more than one UAMS Aether Statamic add-on uses, kept in one package so each add-on depends on it instead of carrying its own copy. See [Requirements](#requirements) and [Installation](#installation). The package is tracked in [`UAMS-Web/uams-statamic#1646`](https://github.com/UAMS-Web/uams-statamic/issues/1646). It holds the tag parameter and word metrics helpers, the department hub contracts, the entry-class registry and the asset credit pipeline layer; [the wiki](https://github.com/UAMS-Web/aether-shared/wiki) lists them.
 
 It started from the [`UAMS-Web/statamic-addon-template`](https://github.com/UAMS-Web/statamic-addon-template) template repository.
 
