@@ -8,6 +8,7 @@ It started from the [`UAMS-Web/statamic-addon-template`](https://github.com/UAMS
 
 - PHP 8.4 or later
 - Statamic 6.35 or later
+- `uams-web/aether-enums` and `uams-web/aether-fieldtypes`, which Composer installs with the package
 
 ## Installation
 
