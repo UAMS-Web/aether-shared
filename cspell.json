@@ -47,7 +47,7 @@
             "filename": "resources/fieldsets/*.yaml",
             "words": [
                 "uamsweb", "contactpointoption", "creativework", "Morningside", "NUCC",
-                "aligncenter", "alignwide", "ultrawide", "horizontalrule", "orderedlist", "unorderedlist",
+                "aligncenter", "alignleft", "alignright", "alignwide", "ultrawide", "horizontalrule", "orderedlist", "unorderedlist",
                 "removeformat", "strikethrough", "videographer", "Videographer", "təˈmeɪtoʊ"
             ]
         },
