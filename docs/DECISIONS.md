@@ -55,3 +55,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving the IPTC resolver in the site behind a contract the site binds: the traits would work only where the site binds it, and the resolver would be written twice or split. Naming the site's `App\Statamic\Eloquent\Assets\Asset` in the package: a package cannot name a host class.
 
 **Companion.** `UAMS-Web/aether-shared#27`.
+
+## 2026-12-04: Require `aether-fieldtypes` for the shared fieldsets' field types (UAMS-Web/aether-shared#52)
+
+**Decision.** This package requires `uams-web/aether-fieldtypes` (`>=0.3 <1.0`), which defines the field types the shared fieldsets use that Statamic does not. `v0.3.0` is the first release that ships `mask_field` and `terms_search_index`.
+
+**Why.** The package serves these fields to any consumer, so it installs what they need. `aether-fieldtypes` does not require this package, so there is no cycle. It brings `propaganistas/laravel-phone`, and its `aether-enums` constraint (`^0.2`) narrows the one here.
+
+**Rejected.** Leaving it out of `require` and documenting the gap: a consumer without it gets fields that fail only when a blueprint uses them. Listing it under `suggest`: Composer would still install nothing.
+
+**Companion.** `UAMS-Web/aether-shared#52`.
