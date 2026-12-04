@@ -1,4 +1,4 @@
-Written against v0.4.0.
+Written against v0.5.0.
 
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
@@ -11,7 +11,7 @@ What the package provides. It has no settings, tags, commands or permissions of 
 
 ## Shared fieldsets
 
-Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and the site, use are served from `resources/fieldsets` under the `aether-shared` namespace, so a field is imported as `aether-shared::uamsweb_common_link.link_text`. Every field keeps the handle it had in the site, and only the namespace it is served under changes.
+Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and the site, use are served from `resources/fieldsets` under the `aether-shared` namespace, so a field is imported as `aether-shared::uamsweb_common_link.link_text`. Every field keeps the handle it had in the site, and only the namespace it is served under changes. Since v0.5.0, the namespace also serves 23 fields that nothing referenced when they moved, among them image sizes, an international phone number, a Vimeo URL and an SMS phone number group.
 
 | Fieldsets | Fields |
 | --- | --- |
@@ -22,6 +22,8 @@ Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and
 | `uamsweb_post_creator`, `uamsweb_post_creator_video`, `uamsweb_post_creator_roles_all`, `uamsweb_post_creator_roles_video`, `uamsweb_post_settings`, `uamsweb_post_video_segment` | Post creator, role, settings and video segment fields. |
 
 Two references are not rewritten, because their targets stay outside this package: `uamsweb_common.article_with_sets` names set fieldsets served by the page builder, people and tables add-ons, and `uamsweb_post_video_segment.digital_source_type` names `digital_source_type.digital_source_type_video` in the site. Neither add-on is required by this package, so the sets resolve only where those add-ons are installed.
+
+Since v0.5.0, some fields use fieldtypes this package does not require: `uamsweb_common.year` and `uamsweb_common.day` use `mask_field`, and `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` use `terms_search_index`. Both come from `uams-web/aether-fieldtypes`. The two `terms_search_index` fields also name the `regions` and `portals` taxonomies, which the site defines.
 
 ## Shared classes
 
