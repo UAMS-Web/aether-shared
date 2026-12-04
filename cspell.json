@@ -51,11 +51,11 @@
                 "removeformat", "strikethrough", "videographer", "Videographer", "təˈmeɪtoʊ"
             ]
         },
-        // Statamic's term for a set of fields, its directory name (`resources/fieldsets`) and the handle
+        // Statamic's terms for a set of fields and for field types, its directory name (`resources/fieldsets`) and the handle
         // prefix of the moved fieldsets, in the test, the README and the wiki.
         {
             "filename": "{README.md,docs/wiki/*.md,tests/Integration/Fieldsets/*.php}",
-            "words": ["fieldsets", "Fieldsets", "uamsweb", "contactpointoption", "videographer"]
+            "words": ["fieldsets", "Fieldsets", "fieldtypes", "uamsweb", "contactpointoption", "videographer"]
         },
         // The Flysystem package name, in a setup comment.
         {
