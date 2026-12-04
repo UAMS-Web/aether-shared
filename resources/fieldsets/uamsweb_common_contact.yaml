@@ -8,6 +8,14 @@ fields:
       replicator_preview: false
       localizable: false
   -
+    handle: phone_international
+    field:
+      type: phone
+      preset: tel
+      display: 'International Phone Number'
+      replicator_preview: false
+      localizable: false
+  -
     handle: sms_short_code
     field:
       type: phone
@@ -86,6 +94,32 @@ fields:
       type: radio
       display: 'SMS Phone Number Type'
       localizable: false
+  -
+    handle: sms_phone_type_group
+    field:
+      type: group
+      display: 'SMS Phone Number Type'
+      localizable: false
+      fields:
+        -
+          handle: type
+          field: aether-shared::uamsweb_common_contact.sms_phone_type
+          config:
+            validate:
+              - required
+              - sometimes
+        -
+          handle: phone
+          field: aether-shared::uamsweb_common_contact.phone
+          config:
+            if:
+              type: 'equals phone'
+        -
+          handle: sms_short_code
+          field: aether-shared::uamsweb_common_contact.sms_short_code
+          config:
+            if:
+              type: 'equals sms_short_code'
   -
     handle: email_address
     field:

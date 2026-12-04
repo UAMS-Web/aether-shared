@@ -85,6 +85,16 @@ fields:
       replicator_preview: false
       localizable: false
   -
+    handle: regions
+    field:
+      create: false
+      taxonomies:
+        - regions
+      type: terms_search_index
+      display: 'UAMS Health Regions'
+      replicator_preview: false
+      localizable: false
+  -
     handle: portal
     field:
       max_items: 1
@@ -95,6 +105,16 @@ fields:
       display: 'Patient Portal, Single'
       replicator_preview: false
       mode: select
+      localizable: false
+  -
+    handle: portal_multiple
+    field:
+      create: false
+      taxonomies:
+        - portals
+      type: terms_search_index
+      display: 'Patient Portal, Multiple'
+      replicator_preview: false
       localizable: false
   -
     handle: open
@@ -115,5 +135,48 @@ fields:
     field:
       type: text
       display: 'Time Span Comment'
+      replicator_preview: false
+      localizable: false
+  -
+    handle: hours_day
+    field:
+      type: group
+      display: 'Hours for an Individual Day'
+      replicator_preview: false
+      localizable: false
+      fields:
+        -
+          import: aether-shared::uamsweb_common_fad_hours
+  -
+    handle: page_builder
+    field: aether-shared::uamsweb_common.article
+    config:
+      display: 'Ontology Item Page Builder'
+      buttons:
+        - h2
+        - h3
+        - h4
+        - h5
+        - h6
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - quote
+        - anchor
+        - image
+        - table
+        - superscript
+        - subscript
+        - horizontalrule
+      localizable: false
+  -
+    handle: syndication_embed_code
+    field:
+      mode_selectable: false
+      type: code
+      display: 'Syndication Embed Code'
+      instructions: 'Example: Syndication Code from the HHS Syndication Storefront'
       replicator_preview: false
       localizable: false

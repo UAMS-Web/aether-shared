@@ -24,6 +24,16 @@ fields:
         - youtube_url
       localizable: false
   -
+    handle: vimeo_video_url
+    field:
+      type: video
+      display: 'Vimeo Video URL'
+      instructions: 'Choose a video from the UAMS Vimeo account that showcases this entity and supports the page content. Make sure to include the full URL, starting with <code>https://</code>.'
+      placeholder: 'e.g., https://vimeo.com/676247342'
+      validate:
+        - vimeo_url
+      localizable: false
+  -
     handle: aspect_ratio
     field:
       type: select

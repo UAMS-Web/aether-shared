@@ -10,7 +10,8 @@ covers(ServiceProvider::class);
 
 /**
  * The shared page-builder fieldsets the add-on serves under the `aether-shared` namespace
- * (UAMS-Web/aether-shared#39). Each keeps the handles it had in the host, so only the
+ * (UAMS-Web/aether-shared#39), and the 23 fields nothing referenced that joined them
+ * (UAMS-Web/aether-shared#49). Each keeps the handles it had in the host, so only the
  * namespace a field is served under changes.
  *
  * @command  vendor/bin/pest tests/Integration/Fieldsets/SharedFieldsetsTest.php
@@ -29,36 +30,42 @@ function sharedFieldsets(): array
         ],
         'uamsweb_common' => [
             'excerpt', 'true_false', 'article', 'article_with_sets', 'bard_simple', 'bard_simple_lists',
-            'bard_simple_lists_links', 'bard_boilerplate', 'bard_transcript', 'url', 'url_grid',
-            'icon_class', 'align_other', 'date_field', 'is_password_hashed', 'heading_level', 'title_short',
-            'genre', 'subject_matter', 'language', 'phonetic_text', 'text_with_phonetic_text',
+            'bard_simple_lists_links', 'bard_email_message', 'bard_boilerplate', 'bard_transcript',
+            'url', 'url_grid', 'icon_class', 'year', 'month', 'day', 'align_other', 'utility_colors',
+            'date_field', 'is_password_hashed', 'heading_level', 'title_short', 'genre',
+            'subject_matter', 'language', 'phonetic_text', 'text_with_phonetic_text',
         ],
         'uamsweb_common_address' => [
-            'street_address', 'city', 'state', 'zip', 'country_iso31661_alpha2', 'address_group', 'regions',
-            'map',
+            'street_address', 'city', 'state', 'state_district_territory', 'zip',
+            'country_iso31661_alpha2', 'address_group', 'regions', 'map',
         ],
         'uamsweb_common_block_footer_link' => [
             'more_heading', 'more_button_text', 'more_button_url', 'more_button_target',
             'more_button_link_description',
         ],
         'uamsweb_common_contact' => [
-            'phone', 'sms_short_code', 'phone_contactpointoption', 'phone_group', 'fax_group',
-            'sms_phone_type', 'email_address', 'email_address_group',
+            'phone', 'phone_international', 'sms_short_code', 'phone_contactpointoption', 'phone_group',
+            'fax_group', 'sms_phone_type', 'sms_phone_type_group', 'email_address',
+            'email_address_group',
         ],
         'uamsweb_common_fad' => [
             'expertise', 'special_interest_clinical_conditions', 'special_interest_clinical_services',
-            'clinical_resources', 'conditions', 'treatments', 'clinical_locations', 'portal', 'open',
-            'close', 'time_comment',
+            'clinical_resources', 'conditions', 'treatments', 'clinical_locations', 'regions', 'portal',
+            'portal_multiple', 'open', 'close', 'time_comment', 'hours_day', 'page_builder',
+            'syndication_embed_code',
         ],
         'uamsweb_common_fad_hours' => [
             'closed', 'hours_24_query', 'time_span',
         ],
         'uamsweb_common_images' => [
             'exempt_from_alt', 'alt', 'image_alt_text_override', 'caption', 'image_caption_override',
-            'image', 'image_1920x720', 'image_1435x768', 'image_578x409', 'image_768x432', 'image_1920x600',
-            'image_992x806', 'image_1200x675', 'image_1200x675_16_9_recommended',
-            'image_1280x720_16_9_recommended', 'image_675x675_1_1', 'image_1600x1200_4_3', 'logo',
-            'logo_color_group', 'logo_group',
+            'image', 'image_1920x720', 'image_1227x1635', 'image_1435x768', 'image_578x409',
+            'image_768x432', 'image_1920x600', 'image_992x806', 'image_1200x1600',
+            'image_1200x1600_3_4', 'image_1200x675', 'image_1200x675_16_9',
+            'image_1200x675_16_9_recommended', 'image_1280x720', 'image_1280x720_16_9',
+            'image_1280x720_16_9_recommended', 'image_675x675', 'image_675x675_1_1',
+            'image_675x675_1_1_recommended', 'image_1600x1200_4_3', 'image_1600x1200_4_3_recommended',
+            'logo', 'logo_color_group', 'logo_group',
         ],
         'uamsweb_common_link' => [
             'link_text', 'link_url', 'new_window_query', 'link_description', 'link_class', 'text_link_group',
@@ -68,7 +75,8 @@ function sharedFieldsets(): array
             'map', 'caption', 'height', 'zoom',
         ],
         'uamsweb_common_video' => [
-            'video_url', 'youtube_video_url', 'aspect_ratio', 'caption_track', 'caption_track_url', 'series',
+            'video_url', 'youtube_video_url', 'vimeo_video_url', 'aspect_ratio', 'caption_track',
+            'caption_track_url', 'series',
         ],
         'uamsweb_post_creator' => [
             'hide_creator_query', 'creator',
@@ -140,9 +148,10 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('moves 140 fields in 18 fieldsets', function (): void {
+it('moves 163 fields in 18 fieldsets', function (): void {
+    // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49
     expect(sharedFieldsets())->toHaveCount(18)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(140);
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(163);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
@@ -160,5 +169,5 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(73);
+    expect($checked)->toBe(78);
 });
