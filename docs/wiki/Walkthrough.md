@@ -1,6 +1,6 @@
 Written against v0.6.0.
 
-By the end of this page you will have confirmed that Aether Shared is installed in a Statamic install and loaded by it. Loading is the whole result here; the shared classes it provides are listed in the [Reference](Reference.md).
+By the end of this page you will have confirmed that Aether Shared is installed in a Statamic install and loaded by it. Loading is the whole result here; the shared fieldsets and classes it provides are listed in the [Reference](Reference.md).
 
 It assumes the package is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-shared#installation)) in a Statamic 6 install, and that the commands run from that install's root.
 
@@ -24,7 +24,7 @@ The printed list includes `uams-web/aether-shared`.
 
 Sign in to the Control Panel as a super user and open `/cp/addons`. The page lists Aether Shared with the installed version.
 
-**Note:** the package ships no fields, tags or settings yet, so nothing else in the Control Panel changes.
+**Note:** the package ships no tags or settings. The Control Panel's Fieldsets screen also lists its shared fieldsets, and their fields reach a form only through a blueprint that imports them.
 
 ## Go further
 

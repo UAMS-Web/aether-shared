@@ -1,4 +1,6 @@
-Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It holds the shared classes listed in the [Reference](Reference.md) and has nothing to configure, so these pages cover what exists and grow with each shared piece.
+Written against v0.6.0.
+
+Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It holds the shared fieldsets and classes listed in the [Reference](Reference.md) and has nothing to configure, so these pages cover what exists and grow with each shared piece.
 
 This wiki holds the documentation: a walkthrough, a task guide, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-shared#readme) keeps an overview, the requirements and installation.
 
@@ -17,7 +19,7 @@ This wiki holds the documentation: a walkthrough, a task guide, the reference, a
 
 ## Reference
 
-- [Reference](Reference.md): the namespace, the shared classes, the service provider, the configuration file and the Control Panel build.
+- [Reference](Reference.md): the namespace, the shared fieldsets and classes, the service provider, the configuration file and the Control Panel build.
 
 ## Project
 
