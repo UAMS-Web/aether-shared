@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Statamic\Facades\Fieldset;
 use Statamic\Fields\Fieldset as FieldsetInstance;
+use Statamic\Fields\Fieldtype;
 use UAMSWeb\Aether\Shared\ServiceProvider;
 
 covers(ServiceProvider::class);
@@ -127,6 +128,29 @@ function sharedReferences(array $node): array
 }
 
 /**
+ * Every field type a fieldset's contents name. A field's definition is the array under `field`,
+ * and only there is `type` a field type; a set and a condition use the key too.
+ *
+ * @param  array<array-key, mixed>  $node
+ * @return list<string>
+ */
+function sharedFieldTypes(array $node): array
+{
+    $found = [];
+    foreach ($node as $key => $value) {
+        if (! is_array($value)) {
+            continue;
+        }
+        if ($key === 'field' && is_string($value['type'] ?? null)) {
+            $found[] = $value['type'];
+        }
+        $found = [...$found, ...sharedFieldTypes($value)];
+    }
+
+    return $found;
+}
+
+/**
  * The contents of one shared fieldset, read through Statamic's fieldset repository.
  *
  * @return array<array-key, mixed>
@@ -170,4 +194,30 @@ it('resolves every reference one shared field makes to another', function (): vo
 
     // Expect the walk to have seen the references the move rewrote
     expect($checked)->toBe(78);
+});
+
+it('names only field types that Statamic or a required package provides', function (): void {
+    // Register the fieldtypes of the required package, which its own provider does on a site
+    $classes = glob(dirname(__DIR__, 3).'/vendor/uams-web/aether-fieldtypes/src/Fieldtypes/*.php') ?: [];
+    foreach ($classes as $file) {
+        $class = implode('\\', ['UAMSWeb', 'Aether', 'Fieldtypes', 'Fieldtypes', basename($file, '.php')]);
+        if (is_subclass_of($class, Fieldtype::class) && ! new ReflectionClass($class)->isAbstract()) {
+            $class::register();
+        }
+    }
+
+    // Collect every type the shared fieldsets name
+    $types = [];
+    foreach (array_keys(sharedFieldsets()) as $name) {
+        $types = [...$types, ...sharedFieldTypes(sharedFieldsetContents($name))];
+    }
+    $types = array_values(array_unique($types));
+
+    // Expect the walk to have seen the types that package provides, and every type to resolve
+    expect($types)->toContain('mask_field', 'terms_search_index', 'phone', 'zip_code', 'gps');
+    $unresolved = array_values(array_filter(
+        $types,
+        static fn (string $type): bool => ! app('statamic.fieldtypes')->has($type),
+    ));
+    expect($unresolved)->toBe([]);
 });

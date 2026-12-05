@@ -1,4 +1,4 @@
-Written against v0.5.0.
+Written against v0.6.0.
 
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
@@ -23,7 +23,7 @@ Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and
 
 Two references are not rewritten, because their targets stay outside this package: `uamsweb_common.article_with_sets` names set fieldsets served by the page builder, people and tables add-ons, and `uamsweb_post_video_segment.digital_source_type` names `digital_source_type.digital_source_type_video` in the site. Neither add-on is required by this package, so the sets resolve only where those add-ons are installed.
 
-Since v0.5.0, some fields use fieldtypes this package does not require: `uamsweb_common.year` and `uamsweb_common.day` use `mask_field`, and `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` use `terms_search_index`. Both come from `uams-web/aether-fieldtypes`. The two `terms_search_index` fields also name the `regions` and `portals` taxonomies, which the site defines.
+Since v0.6.0, the package requires `uams-web/aether-fieldtypes`, so Composer installs the fieldtypes these fields use, among them `mask_field`, `terms_search_index`, `phone`, `zip_code` and `gps`. `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` also name the `regions` and `portals` taxonomies, which the site defines.
 
 ## Shared classes
 
