@@ -29,7 +29,18 @@ jobs:
       # Pushing to the wiki's git repository
       contents: write
     steps:
+      # Every tag is fetched, so the check can compare each page with the releases that exist.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # A page behind the release fails the run before the publish step, so the wiki published
+      # earlier stays up. The tag name goes through `env`, never into the script text. A manual run
+      # has no release name, and the highest version tag stands in.
+      - name: Check the pages are current
+        env:
+          RELEASE: ${{ github.event.release.tag_name }}
+        run: node .claude/skills/github-wiki/scripts/check-wiki-current.mjs --require-release --release "$RELEASE"
 
       # Pinned to the commit of v5.0.6. Take input names from that commit's action.yml, not
       # from the README on the action's default branch, which describes unreleased changes.
