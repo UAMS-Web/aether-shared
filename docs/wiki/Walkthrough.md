@@ -1,4 +1,4 @@
-Written against v0.5.0.
+Written against v0.6.0.
 
 By the end of this page you will have confirmed that Aether Shared is installed in a Statamic install and loaded by it. Loading is the whole result here; the shared classes it provides are listed in the [Reference](Reference.md).
 

@@ -1,4 +1,4 @@
-Written against v0.5.0.
+Written against v0.6.0.
 
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
