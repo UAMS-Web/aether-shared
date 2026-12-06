@@ -75,3 +75,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Dropping only the `reusable_content` group: it leaves the field importing sets from packages this one does not require. Requiring `aether-reusable-content` and importing its fieldset: a new dependency to keep one set that the page builder's field already gains at runtime. Dev-requiring the page builder, people and tables so the test resolves every import: the field would still ship names that a consumer without them cannot resolve.
 
 **Companion.** `UAMS-Web/aether-shared#61`, with the remaining `aether-geography` reference in `UAMS-Web/aether-shared#63`.
+
+## 2026-12-06: `aether-shared` requires `aether-geography` (UAMS-Web/aether-shared#63)
+
+**Decision.** This package requires `uams-web/aether-geography` (`>=0.1 <1.0`), which serves the `uamsweb_creativework_location` fieldset that `uamsweb_post_video_segment` references for its two location fields.
+
+**Why.** `aether-page-builder` imports `aether-shared::uamsweb_post_video_segment` in its three video sets and does not require `aether-geography`, so a host with the page builder and without `aether-geography` fails when a video set loads. `aether-geography` v0.1.1 requires only `php` and `statamic/cms`, so there is no cycle. It adds the `geographic_locations` collection blueprint namespace, an empty config and a Control Panel build to each host, and nine add-ons that require this package newly pull it in.
+
+**Rejected.** Leaving it out of `require` and documenting the gap: a host without the package fails when the segment loads. Moving the two fields out of the segment fieldset: breaking for a blueprint that imports them from here.
+
+**Companion.** `UAMS-Web/aether-shared#63`, built in `UAMS-Web/aether-shared#64`.
