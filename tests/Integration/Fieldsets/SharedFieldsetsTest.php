@@ -285,14 +285,18 @@ it('names no fieldset that an installed package does not serve', function (): vo
         $references = [...$references, ...externalReferences(is_array($fields) ? $fields : [])];
     }
 
-    // Expect the walk to have seen the two references into a package this one does not require
+    // Expect the walk to have seen the two references into `aether-geography`, a required package
     expect($references)->toBe([
         ['aether-geography', 'uamsweb_creativework_location', 'geographic_location'],
         ['aether-geography', 'uamsweb_creativework_location', 'geographic_location_content'],
     ]);
 
+    // Expect the required package to be installed, so its references are resolved here and not skipped
+    $vendor = dirname(__DIR__, 3).'/vendor/uams-web';
+    expect(is_dir($vendor.'/aether-geography/resources/fieldsets'))->toBeTrue();
+
     // Expect each reference into an installed package to resolve; a package that is not installed is skipped
-    expect(unresolvedExternalReferences($references, dirname(__DIR__, 3).'/vendor/uams-web'))->toBe([]);
+    expect(unresolvedExternalReferences($references, $vendor))->toBe([]);
 });
 
 it('reports a reference to a fieldset or handle an installed package does not serve', function (): void {
