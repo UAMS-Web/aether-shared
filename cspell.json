@@ -52,10 +52,11 @@
             ]
         },
         // Statamic's terms for a set of fields and for field types, its directory name (`resources/fieldsets`) and the handle
-        // prefix of the moved fieldsets, in the test, the README, the wiki and the decision log, where a vendor name also appears.
+        // prefix of the moved fieldsets, in the test, the README, the wiki and the decision log, where a vendor name also appears. The test also
+        // names the `aether-geography` fieldset `uamsweb_creativework_location`, whose Schema.org spelling cannot be reworded.
         {
             "filename": "{README.md,docs/DECISIONS.md,docs/wiki/*.md,tests/Integration/Fieldsets/*.php}",
-            "words": ["fieldsets", "Fieldsets", "fieldtypes", "propaganistas", "uamsweb", "contactpointoption", "videographer"]
+            "words": ["fieldsets", "Fieldsets", "fieldtypes", "propaganistas", "uamsweb", "contactpointoption", "creativework", "videographer"]
         },
         // The Flysystem package name, in a setup comment.
         {

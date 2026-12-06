@@ -65,3 +65,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it out of `require` and documenting the gap: a consumer without it gets fields that fail only when a blueprint uses them. Listing it under `suggest`: Composer would still install nothing.
 
 **Companion.** `UAMS-Web/aether-shared#52`.
+
+## 2026-12-06: The `article_with_sets` field moves to `aether-page-builder` (UAMS-Web/aether-shared#61)
+
+**Decision.** `uamsweb_common.article_with_sets` is removed from this package. The page builder serves the same field as `aether-page-builder::article_with_sets.article_with_sets`, with its own `aether_article_with_sets` field type, and `aether-posts` names that field (UAMS-Web/aether-posts#67). A test resolves every reference into another package against the installed copy and skips a package that is not installed.
+
+**Why.** The field imported 13 page-builder sets, one `aether-people` set and one `aether-tables` set, and the `reusable_content` import named a fieldset the page builder dropped in v0.2.0, so a blueprint naming the field failed to load. The field type belongs to the page builder, which requires this package, so this package cannot require it back without a cycle.
+
+**Rejected.** Dropping only the `reusable_content` group: it leaves the field importing sets from packages this one does not require. Requiring `aether-reusable-content` and importing its fieldset: a new dependency to keep one set that the page builder's field already gains at runtime. Dev-requiring the page builder, people and tables so the test resolves every import: the field would still ship names that a consumer without them cannot resolve.
+
+**Companion.** `UAMS-Web/aether-shared#61`, with the remaining `aether-geography` reference in `UAMS-Web/aether-shared#63`.

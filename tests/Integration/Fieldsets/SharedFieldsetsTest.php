@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
 use Statamic\Facades\Fieldset;
+use Statamic\Facades\YAML;
 use Statamic\Fields\Fieldset as FieldsetInstance;
 use Statamic\Fields\Fieldtype;
 use UAMSWeb\Aether\Shared\ServiceProvider;
@@ -30,7 +32,7 @@ function sharedFieldsets(): array
             'file', 'file_alternate', 'title_override', 'excerpt_override', 'preload', 'loop',
         ],
         'uamsweb_common' => [
-            'excerpt', 'true_false', 'article', 'article_with_sets', 'bard_simple', 'bard_simple_lists',
+            'excerpt', 'true_false', 'article', 'bard_simple', 'bard_simple_lists',
             'bard_simple_lists_links', 'bard_email_message', 'bard_boilerplate', 'bard_transcript',
             'url', 'url_grid', 'icon_class', 'year', 'month', 'day', 'align_other', 'utility_colors',
             'date_field', 'is_password_hashed', 'heading_level', 'title_short', 'genre',
@@ -151,6 +153,59 @@ function sharedFieldTypes(array $node): array
 }
 
 /**
+ * Every reference to a fieldset in another package, as [package, fieldset, handle|null]. A reference is a
+ * `field` or `import` value written `<package>::<fieldset>[.<handle>]`, other than one to this package.
+ *
+ * @param  array<array-key, mixed>  $node
+ * @return list<array{0: string, 1: string, 2: string|null}>
+ */
+function externalReferences(array $node): array
+{
+    $found = [];
+    foreach ($node as $key => $value) {
+        if (is_array($value)) {
+            $found = [...$found, ...externalReferences($value)];
+        } elseif (($key === 'field' || $key === 'import') && is_string($value) && str_contains($value, '::') && ! str_starts_with($value, 'aether-shared::')) {
+            [$package, $rest] = explode('::', $value, 2);
+            $parts = explode('.', $rest, 2);
+            $found[] = [$package, $parts[0], $parts[1] ?? null];
+        }
+    }
+
+    return $found;
+}
+
+/**
+ * The references that name a fieldset an installed package does not serve. A package that is not under
+ * `$vendor` is not checked, since a host that installs it is the one that resolves the reference.
+ *
+ * @param  list<array{0: string, 1: string, 2: string|null}>  $references
+ * @return list<string>
+ */
+function unresolvedExternalReferences(array $references, string $vendor): array
+{
+    $missing = [];
+    foreach ($references as [$package, $fieldset, $handle]) {
+        $directory = $vendor.'/'.$package.'/resources/fieldsets';
+        if (! is_dir($directory)) {
+            continue;
+        }
+        $file = $directory.'/'.$fieldset.'.yaml';
+        if (! is_file($file)) {
+            $missing[] = "{$package}::{$fieldset}";
+
+            continue;
+        }
+        $fields = YAML::parse((string) file_get_contents($file))['fields'] ?? [];
+        if ($handle !== null && ! in_array($handle, array_column(is_array($fields) ? $fields : [], 'handle'), true)) {
+            $missing[] = "{$package}::{$fieldset}.{$handle}";
+        }
+    }
+
+    return $missing;
+}
+
+/**
  * The contents of one shared fieldset, read through Statamic's fieldset repository.
  *
  * @return array<array-key, mixed>
@@ -172,10 +227,11 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('moves 163 fields in 18 fieldsets', function (): void {
-    // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49
+it('serves 162 fields in 18 fieldsets', function (): void {
+    // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
+    // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61)
     expect(sharedFieldsets())->toHaveCount(18)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(163);
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(162);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
@@ -193,7 +249,7 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(78);
+    expect($checked)->toBe(77);
 });
 
 it('names only field types that Statamic or a required package provides', function (): void {
@@ -220,4 +276,49 @@ it('names only field types that Statamic or a required package provides', functi
         static fn (string $type): bool => ! app('statamic.fieldtypes')->has($type),
     ));
     expect($unresolved)->toBe([]);
+});
+
+it('names no fieldset that an installed package does not serve', function (): void {
+    $references = [];
+    foreach (array_keys(sharedFieldsets()) as $name) {
+        $fields = sharedFieldsetContents($name)['fields'] ?? [];
+        $references = [...$references, ...externalReferences(is_array($fields) ? $fields : [])];
+    }
+
+    // Expect the walk to have seen the two references into a package this one does not require
+    expect($references)->toBe([
+        ['aether-geography', 'uamsweb_creativework_location', 'geographic_location'],
+        ['aether-geography', 'uamsweb_creativework_location', 'geographic_location_content'],
+    ]);
+
+    // Expect each reference into an installed package to resolve; a package that is not installed is skipped
+    expect(unresolvedExternalReferences($references, dirname(__DIR__, 3).'/vendor/uams-web'))->toBe([]);
+});
+
+it('reports a reference to a fieldset or handle an installed package does not serve', function (): void {
+    // Control: a package tree that serves one fieldset with one field, built for this test alone
+    $vendor = sys_get_temp_dir().'/aether-shared-refs-'.uniqid('', true);
+    File::makeDirectory($vendor.'/aether-example/resources/fieldsets', 0755, true);
+    File::put($vendor.'/aether-example/resources/fieldsets/present.yaml', 'title: Present
+fields:
+  -
+    handle: kept
+    field:
+      type: text
+');
+
+    try {
+        $missing = unresolvedExternalReferences([
+            ['aether-example', 'present', 'kept'],
+            ['aether-example', 'present', null],
+            ['aether-example', 'absent', null],
+            ['aether-example', 'present', 'gone'],
+            ['aether-not-installed', 'anything', null],
+        ], $vendor);
+    } finally {
+        File::deleteDirectory($vendor);
+    }
+
+    // Expect the two that the package does not serve, and neither the resolved ones nor the uninstalled package
+    expect($missing)->toBe(['aether-example::absent', 'aether-example::present.gone']);
 });
