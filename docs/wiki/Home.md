@@ -1,4 +1,4 @@
-Written against v0.7.0.
+Written against v0.7.1.
 
 Aether Shared holds the fields and utilities that more than one UAMS Aether Statamic add-on uses, for the developers who build those add-ons. It holds the shared fieldsets and classes listed in the [Reference](Reference.md) and has nothing to configure, so these pages cover what exists and grow with each shared piece.
 

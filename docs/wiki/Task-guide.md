@@ -1,4 +1,4 @@
-Written against v0.7.0.
+Written against v0.7.1.
 
 Another Aether add-on needs a field or utility that Aether Shared will hold, and should depend on the package instead of carrying its own copy.
 
