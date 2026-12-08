@@ -18,12 +18,14 @@ Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and
 | `uamsweb_common` | Text, URL, icon, heading level, genre, subject matter, language and phonetic text, the Bard configurations, and `true_false`. |
 | `uamsweb_common_address`, `uamsweb_common_contact`, `uamsweb_common_link`, `uamsweb_common_map`, `uamsweb_common_block_footer_link` | Address, contact, link, map and footer link fields, and the groups built from them. |
 | `uamsweb_common_images`, `uamsweb_common_video`, `uamsweb_video_caption`, `uamsweb_audio_segment_local_file` | Image, logo, video, caption track and audio file fields. |
-| `uamsweb_common_fad`, `uamsweb_common_fad_hours` | Faculty and department directory fields and opening hours. |
+| `uamsweb_common_fad`, `uamsweb_common_fad_hours`, `uamsweb_common_fad_hours_rule` | Faculty and department directory fields, opening hours, and the service mode, status and time spans of an hours rule. |
+| `uamsweb_common_status` | Status and visibility, publish and scheduled dates, and password protection. |
+| `uamsweb_common_google`, `uamsweb_common_identifiers` | Google Business Profile fields, and the NPI and Google Business Profile CID identifiers. |
 | `uamsweb_post_creator`, `uamsweb_post_creator_video`, `uamsweb_post_creator_roles_all`, `uamsweb_post_creator_roles_video`, `uamsweb_post_settings`, `uamsweb_post_video_segment` | Post creator, role, settings and video segment fields. |
 
 Two references are not rewritten, because their targets stay outside this package: `uamsweb_post_video_segment.geographic_location` and `geographic_location_content` name fields of `aether-geography::uamsweb_creativework_location`, and `uamsweb_post_video_segment.digital_source_type` names `digital_source_type.digital_source_type_video` in the site. Since v0.7.0, the package requires `uams-web/aether-geography`, which serves those two fields, so they resolve wherever this package is installed. Since v0.7.0, the Bard field that offers page-builder sets, `article_with_sets`, is not served here: use `aether-page-builder::article_with_sets.article_with_sets`, which the page builder serves with its own field type.
 
-Since v0.6.0, the package requires `uams-web/aether-fieldtypes`, so Composer installs the fieldtypes these fields use, among them `mask_field`, `terms_search_index`, `phone`, `zip_code` and `gps`. `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` also name the `regions` and `portals` taxonomies, which the site defines.
+Since v0.6.0, the package requires `uams-web/aether-fieldtypes`, so Composer installs the fieldtypes these fields use, among them `mask_field`, `terms_search_index`, `phone`, `zip_code` and `gps`. `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` also name the `regions` and `portals` taxonomies, and `uamsweb_common_google.google_business_profile_category` names the `google_business_profile_categories` taxonomy, which the site defines.
 
 ## Shared classes
 
