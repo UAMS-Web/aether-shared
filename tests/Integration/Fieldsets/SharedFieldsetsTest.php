@@ -53,10 +53,8 @@ function sharedFieldsets(): array
             'email_address_group',
         ],
         'uamsweb_common_fad' => [
-            'expertise', 'special_interest_clinical_conditions', 'special_interest_clinical_services',
-            'clinical_resources', 'conditions', 'treatments', 'clinical_locations', 'regions', 'portal',
-            'portal_multiple', 'open', 'close', 'time_comment', 'hours_day', 'page_builder',
-            'syndication_embed_code',
+            'clinical_locations', 'regions', 'portal_multiple', 'open', 'close', 'time_comment',
+            'hours_day', 'page_builder', 'syndication_embed_code',
         ],
         'uamsweb_common_fad_hours' => [
             'closed', 'hours_24_query', 'time_span',
@@ -242,12 +240,12 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 178 fields in 22 fieldsets', function (): void {
+it('serves 171 fields in 22 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
     // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), and the
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81)
     expect(sharedFieldsets())->toHaveCount(22)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(178);
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(171);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {

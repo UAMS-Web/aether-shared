@@ -1,78 +1,6 @@
 title: 'UAMSWeb Common Reusable Fields, Find-a-Doc'
 fields:
   -
-    handle: expertise
-    field:
-      create: false
-      collections:
-        - clinical_expertise
-      type: entries
-      select_across_sites: true
-      display: 'Related Clinical Areas of Expertise'
-      instructions: 'The clinical areas of expertise will be displayed in alphabetical order.'
-      replicator_preview: false
-      localizable: false
-  -
-    handle: special_interest_clinical_conditions
-    field:
-      create: false
-      collections:
-        - clinical_conditions
-      type: entries
-      select_across_sites: true
-      display: 'Special Interest Conditions'
-      instructions: "Select the clinical conditions this entity has a special interest in. A selection must be associated with one of the entity's selected Areas of Expertise — an out-of-scope item is rejected when the entry is saved."
-      replicator_preview: false
-      localizable: false
-  -
-    handle: special_interest_clinical_services
-    field:
-      create: false
-      collections:
-        - clinical_services
-      type: entries
-      select_across_sites: true
-      display: 'Special Interest Services'
-      instructions: "Select the clinical services this entity has a special interest in. A selection must be associated with one of the entity's selected Areas of Expertise — an out-of-scope item is rejected when the entry is saved."
-      replicator_preview: false
-      localizable: false
-  -
-    handle: clinical_resources
-    field:
-      create: false
-      collections:
-        - clinical_resources
-      type: entries
-      select_across_sites: true
-      display: 'Related Clinical Resources'
-      instructions: 'The clinical resources will be displayed in the order in which they were published, with the most recently published resources being displayed first.'
-      replicator_preview: false
-      localizable: false
-  -
-    handle: conditions
-    field:
-      create: false
-      collections:
-        - clinical_conditions
-      type: entries
-      select_across_sites: true
-      display: 'Related Clinical Conditions'
-      instructions: 'The clinical conditions will be displayed in alphabetical order.'
-      replicator_preview: false
-      localizable: false
-  -
-    handle: treatments
-    field:
-      create: false
-      collections:
-        - clinical_services
-      type: entries
-      select_across_sites: true
-      display: 'Related Clinical Services'
-      instructions: 'The clinical services will be displayed in alphabetical order.'
-      replicator_preview: false
-      localizable: false
-  -
     handle: clinical_locations
     field:
       create: false
@@ -93,18 +21,6 @@ fields:
       type: terms_search_index
       display: 'UAMS Health Regions'
       replicator_preview: false
-      localizable: false
-  -
-    handle: portal
-    field:
-      max_items: 1
-      create: false
-      taxonomies:
-        - portals
-      type: terms
-      display: 'Patient Portal, Single'
-      replicator_preview: false
-      mode: select
       localizable: false
   -
     handle: portal_multiple
