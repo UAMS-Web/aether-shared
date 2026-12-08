@@ -1,5 +1,3 @@
-Written against v0.8.0.
-
 Another Aether add-on needs a field or utility that Aether Shared will hold, and should depend on the package instead of carrying its own copy.
 
 ## Steps
