@@ -1,5 +1,3 @@
-Written against v0.8.0.
-
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
 | Item | Value | Effect |

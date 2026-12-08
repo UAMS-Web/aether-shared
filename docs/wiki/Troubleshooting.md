@@ -1,5 +1,3 @@
-Written against v0.8.0.
-
 One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
 - [Composer cannot find the package](#composer-cannot-find-the-package)
