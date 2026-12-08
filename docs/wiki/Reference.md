@@ -1,4 +1,4 @@
-Written against v0.7.2.
+Written against v0.8.0.
 
 What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
@@ -11,7 +11,7 @@ What the package provides. It has no settings, tags, commands or permissions of 
 
 ## Shared fieldsets
 
-Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and the site, use are served from `resources/fieldsets` under the `aether-shared` namespace, so a field is imported as `aether-shared::uamsweb_common_link.link_text`. Every field keeps the handle it had in the site, and only the namespace it is served under changes. Since v0.5.0, the namespace also serves 23 fields that nothing referenced when they moved, among them image sizes, an international phone number, a Vimeo URL and an SMS phone number group.
+Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and the site, use are served from `resources/fieldsets` under the `aether-shared` namespace, so a field is imported as `aether-shared::uamsweb_common_link.link_text`. Every field keeps the handle it had in the site, and only the namespace it is served under changes. Since v0.5.0, the namespace also serves 23 fields that nothing referenced when they moved, among them image sizes, an international phone number, a Vimeo URL and an SMS phone number group. Since v0.8.0, it serves 16 more that add-ons and the site reach, in `uamsweb_common_status`, `uamsweb_common_google`, `uamsweb_common_fad_hours_rule` and `uamsweb_common_identifiers`; the last two hold only the shared fields of the site's fieldsets of the same name.
 
 | Fieldsets | Fields |
 | --- | --- |
