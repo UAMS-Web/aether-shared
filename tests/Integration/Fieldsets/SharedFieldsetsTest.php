@@ -13,8 +13,9 @@ covers(ServiceProvider::class);
 
 /**
  * The shared page-builder fieldsets the add-on serves under the `aether-shared` namespace
- * (UAMS-Web/aether-shared#39), and the 23 fields nothing referenced that joined them
- * (UAMS-Web/aether-shared#49). Each keeps the handles it had in the host, so only the
+ * (UAMS-Web/aether-shared#39), the 23 fields nothing referenced that joined them
+ * (UAMS-Web/aether-shared#49), and the 16 leftover shared fields in four more fieldsets
+ * (UAMS-Web/aether-shared#81). Each keeps the handles it had in the host, so only the
  * namespace a field is served under changes.
  *
  * @command  vendor/bin/pest tests/Integration/Fieldsets/SharedFieldsetsTest.php
@@ -60,6 +61,16 @@ function sharedFieldsets(): array
         'uamsweb_common_fad_hours' => [
             'closed', 'hours_24_query', 'time_span',
         ],
+        'uamsweb_common_fad_hours_rule' => [
+            'service_mode', 'status', 'time_span',
+        ],
+        'uamsweb_common_google' => [
+            'google_business_profile_query', 'google_business_profile_cid', 'google_business_profile_exclude_query',
+            'google_business_profile_category',
+        ],
+        'uamsweb_common_identifiers' => [
+            'npi', 'google_business_profile_cid', 'google_business_profile_cid_multiple',
+        ],
         'uamsweb_common_images' => [
             'exempt_from_alt', 'alt', 'image_alt_text_override', 'caption', 'image_caption_override',
             'image', 'image_1920x720', 'image_1227x1635', 'image_1435x768', 'image_578x409',
@@ -76,6 +87,10 @@ function sharedFieldsets(): array
         ],
         'uamsweb_common_map' => [
             'map', 'caption', 'height', 'zoom',
+        ],
+        'uamsweb_common_status' => [
+            'status_and_visibility', 'date', 'date_scheduled', 'password_protected', 'visibility_password',
+            'is_password_hashed',
         ],
         'uamsweb_common_video' => [
             'video_url', 'youtube_video_url', 'vimeo_video_url', 'aspect_ratio', 'caption_track',
@@ -227,11 +242,12 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 162 fields in 18 fieldsets', function (): void {
+it('serves 178 fields in 22 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
-    // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61)
-    expect(sharedFieldsets())->toHaveCount(18)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(162);
+    // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), and the
+    // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81)
+    expect(sharedFieldsets())->toHaveCount(22)
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(178);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
@@ -249,7 +265,7 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(77);
+    expect($checked)->toBe(84);
 });
 
 it('names only field types that Statamic or a required package provides', function (): void {
