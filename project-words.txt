@@ -47,6 +47,7 @@ arpoisoncenter
 Arrayable
 arthroplasty
 assertable
+atin
 augmentable
 authorizable
 autoloaded
@@ -277,7 +278,10 @@ iphash
 iptc
 isced
 isco
+isic
+isicv
 isset
+itin
 joshdaugherty
 José
 jsdom
@@ -293,6 +297,7 @@ lazyloader
 ldlms
 learndash
 lede
+leicode
 lexbor
 LGBTQ
 libphonenumber
@@ -300,6 +305,7 @@ likert
 livewhale
 Livewire
 lockfiles
+lonic
 ltrim
 lwcw
 lwcwx
@@ -318,6 +324,7 @@ maxresdefault
 MBASW
 mbstring
 medicalfacility
+medline
 metacharacter
 metacharacters
 metas
@@ -342,6 +349,7 @@ mychart
 myrideforresearch
 mysqladmin
 mysqli
+naics
 narrowings
 nephrology
 nicename
@@ -444,6 +452,7 @@ Propaganistas
 prospermeniere
 psvimeo
 psyoutube
+ptin
 publicbuilding
 publishables
 PUBMED
@@ -563,6 +572,7 @@ szepeviktor
 tablepress
 targetless
 tasklist
+taxid
 tbodies
 Telehealth
 telemed
@@ -575,6 +585,7 @@ Texstyle
 textureize
 throughs
 thumburl
+tickersymbol
 tidio
 timjossund
 tinyint
@@ -648,6 +659,8 @@ usort
 validatable
 Validatables
 vararg
+vatid
+vatins
 VERIFYHOST
 VERIFYPEER
 verifypurchase
