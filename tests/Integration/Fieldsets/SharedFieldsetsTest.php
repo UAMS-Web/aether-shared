@@ -62,12 +62,17 @@ function sharedFieldsets(): array
         'uamsweb_common_fad_hours_rule' => [
             'service_mode', 'status', 'time_span',
         ],
+        'uamsweb_common_fad_medline' => [
+            'medline_code_type', 'medline_code_id', 'medline_data_verification',
+        ],
         'uamsweb_common_google' => [
             'google_business_profile_query', 'google_business_profile_cid', 'google_business_profile_exclude_query',
             'google_business_profile_category',
         ],
         'uamsweb_common_identifiers' => [
-            'npi', 'google_business_profile_cid', 'google_business_profile_cid_multiple',
+            'npi', 'google_business_profile_cid', 'google_business_profile_cid_multiple', 'pubmed_author_id',
+            'pubmed_author_id_replicator', 'va_station_id', 'va_station_substation_id', 'duns', 'isicv4',
+            'iso6523code', 'leicode', 'naics', 'taxid', 'tickersymbol', 'vatid',
         ],
         'uamsweb_common_images' => [
             'exempt_from_alt', 'alt', 'image_alt_text_override', 'caption', 'image_caption_override',
@@ -240,12 +245,13 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 171 fields in 22 fieldsets', function (): void {
+it('serves 186 fields in 23 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
-    // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), and the
-    // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81)
-    expect(sharedFieldsets())->toHaveCount(22)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(171);
+    // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), the
+    // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
+    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90)
+    expect(sharedFieldsets())->toHaveCount(23)
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(186);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
@@ -263,7 +269,7 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(84);
+    expect($checked)->toBe(85);
 });
 
 it('names only field types that Statamic or a required package provides', function (): void {
