@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 use UAMSWeb\Aether\Shared\Rules\BaseValidationRule;
 
-covers(BaseValidationRule::class);
-
 /**
  * Behavior of the shared `BaseValidationRule` contract, through a minimal
  * concrete subclass that records what it is handed and fails on the literal
