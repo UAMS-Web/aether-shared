@@ -58,6 +58,14 @@
             "filename": "{README.md,docs/DECISIONS.md,docs/wiki/*.md,tests/Integration/Fieldsets/*.php}",
             "words": ["fieldsets", "Fieldsets", "fieldtypes", "propaganistas", "uamsweb", "contactpointoption", "creativework", "videographer"]
         },
+        // Network-security terms in the outbound-request guard and its test, copied unchanged from the
+        // site, whose dictionary carries them: TOCTOU (time-of-check to time-of-use), CGNAT
+        // (carrier-grade NAT, the 100.64.0.0/10 range), unroutable, hostnames, `addrs` (addresses, in a
+        // docblock) and the `fffe` IPv6 address group.
+        {
+            "filename": "{src/Http/OutboundUrlGuard.php,tests/Integration/Http/OutboundUrlGuardTest.php}",
+            "words": ["TOCTOU", "CGNAT", "cgnat", "unroutable", "hostnames", "addrs", "fffe"]
+        },
         // The Flysystem package name, in a setup comment.
         {
             "filename": ".github/actions/setup/action.yml",
