@@ -12,10 +12,20 @@
         `Unit` is pure PHP, and `Integration` boots a minimal Statamic through
         Orchestra Testbench. There is no `Feature` suite: the add-on has no host
         application of its own.
+
+        `Architecture` (tests/Architecture) holds the `arch()` rules, outside the
+        `composer test` band, so the slowest-class share check never reads it.
+        Its `arch()` rules pay a once-per-process warm-up of about 4 s for each
+        namespace a `toUse()` names, which is not test work and which no split
+        of the file can divide (UAMS-Web/aether-shared#99). `composer test:arch`
+        runs it, and so does the `Architecture tests` job in ci.yml.
     -->
     <testsuites>
         <testsuite name="Unit">
             <directory suffix="Test.php">./tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Architecture">
+            <directory suffix="Test.php">./tests/Architecture</directory>
         </testsuite>
         <testsuite name="Integration">
             <directory suffix="Test.php">./tests/Integration</directory>

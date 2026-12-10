@@ -14,7 +14,7 @@ use UAMSWeb\Aether\Shared\Tests\Support\PlainAugmentedAsset;
  * checks are static: they read `use` statements and calls, not runtime
  * behavior, so a class name built from a string is not seen.
  *
- * @command  vendor/bin/pest tests/Unit/ArchitectureTest.php
+ * @command  composer test:arch
  */
 
 // The add-on never reaches into the host site's namespace
