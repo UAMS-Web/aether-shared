@@ -85,3 +85,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it out of `require` and documenting the gap: a host without the package fails when the segment loads. Moving the two fields out of the segment fieldset: breaking for a blueprint that imports them from here.
 
 **Companion.** `UAMS-Web/aether-shared#63`, built in `UAMS-Web/aether-shared#64`.
+
+## 2026-12-10: `OutboundUrlGuard` and `BaseValidationRule` move here, and `OutboundUrlEgressGuard` stays in the site (UAMS-Web/uams-statamic#1926)
+
+**Decision.** `App\Support\Http\OutboundUrlGuard` becomes `UAMSWeb\Aether\Shared\Http\OutboundUrlGuard`, and `App\Rules\BaseRules\BaseValidationRule` becomes `UAMSWeb\Aether\Shared\Rules\BaseValidationRule`, each with its tests. Only the namespace changes: behavior, method names and messages are as they were in the site. `App\Support\Http\OutboundUrlEgressGuard`, which sits beside the guard in the site, does not move.
+
+**Why.** Both classes have more than one consumer: the site, and the clinical classes `UAMS-Web/aether-clinical#15` moves, which call the guard and extend the rule base. Neither names an `App\` class, so neither brings site code with it. `OutboundUrlEgressGuard` is the site's answer to the `EgressGuard` contract that `uams-web/aether-fieldtypes` declares: it adapts the guard to that contract, and the site's `MapsServiceProvider` binds it. Which guard answers the contract is the host's choice, made where the binding is made, and the adapter has no other caller, so it stays with the binding.
+
+**Rejected.** Moving `OutboundUrlEgressGuard` here too: the binding would stay in the site either way, so the package would carry an adapter only one host binds. Binding the contract from this package's provider: it would choose the egress policy for every host that installs the package. Copying the guard into each add-on that calls it: two copies of security-sensitive code that drift apart.
+
+**Companion.** UAMS-Web/uams-statamic#1926 (the move, and the host pull request that repoints the site and deletes its copies once this package is tagged); `UAMS-Web/aether-clinical#15` (the clinical classes that wait on these two).
