@@ -44,6 +44,7 @@ Since v0.2.0. Each class keeps the behavior it had in the site it was moved from
 | `UAMSWeb\Aether\Shared\Iptc\IptcDigitalSourceValueResolver` | Resolves the IPTC digital source type key and its schema.org URL from a group payload or an entry. |
 | `UAMSWeb\Aether\Shared\Http\OutboundUrlGuard` | Guards outbound requests to a URL an editor or a feed supplies. `isAllowedUrl()` and `isAllowedHost()` refuse private, loopback and link-local targets, resolving both A and AAAA records; `fetch()` pins the connection to the vetted address and judges each redirect hop by its own host. A caller may pass exact host names that are allowed to resolve to private-network space. Since v0.10.0. |
 | `UAMSWeb\Aether\Shared\Rules\BaseValidationRule` | The base of a validation rule. A subclass implements `validateValue()`; the base skips an empty value, fails an array, passes the rest as a string, and adds `isValid()`, which checks a value without reporting a failure. Since v0.10.0. |
+| `UAMSWeb\Aether\Shared\Contracts\SchemaIdentifierMergerInterface` | The contract for a schema identifier merger, which builds a schema.org fragment from one classification or identifier value: `sourceKey()` returns the replicator field's handle, and `buildFragment(string $value)` returns the properties to merge, with an optional `identifier` PropertyValue. It lives here so an add-on can implement it; the site's merger service reads mergers through it. Since v0.11.0. |
 
 ## Configuration
 
