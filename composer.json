@@ -1,6 +1,7 @@
 {
     "name": "uams-web/aether-shared",
     "description": "Fields and utilities shared by more than one UAMS Aether Statamic add-on.",
+    "license": "MIT",
     "keywords": [
         "statamic",
         "statamic-addon"
