@@ -184,6 +184,21 @@ jobs:
       # Dependency-free, so it needs PHP and nothing else.
       - run: composer test:parallel-safe
 
+  # tests/Architecture runs here, not in the chain's `composer test` band, so the
+  # band's slowest-class share check never reads it: its `arch()` rules pay a once-per-process
+  # warm-up of about 4 s for each namespace a `toUse()` names, which no split of the file can
+  # divide (UAMS-Web/aether-shared#99). phpunit.xml keeps it in its own `Architecture` suite.
+  architecture:
+    name: Architecture tests
+    runs-on: ubuntu-latest
+    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
+    if: vars.RUN_REMOTE_CI != 'false'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: composer test:arch
+
   # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
   # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
   # Pest) against the others:
@@ -262,7 +277,7 @@ jobs:
   # otherwise fail on those skips and block every merge, where the switch means "nothing ran".
   ci:
     name: CI
-    needs: [checks, decision-log, audit, scripts, built-assets, parallel-safe, spell, compatibility-lowest, compatibility-php85]
+    needs: [checks, decision-log, audit, scripts, built-assets, parallel-safe, architecture, spell, compatibility-lowest, compatibility-php85]
     if: always() && vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -94,7 +94,8 @@
         ],
         "test": "pest --parallel --testsuite=Unit,Integration",
         "test:tia": "pest --tia --locally",
-        "test:serial": "pest --testsuite=Unit,Integration",
+        "test:serial": "pest --testsuite=Unit,Integration,Architecture",
+        "test:arch": "pest --testsuite=Architecture",
         "stan": "phpstan analyse --no-progress --memory-limit=2G",
         "test:mutate-ignore": "@php scripts/check-mutate-ignore.php",
         "test:parallel-safe": "@php scripts/check-parallel-safe-tests.php",
@@ -114,7 +115,8 @@
             "@test:pint",
             "@test:refactor",
             "@stan",
-            "@test"
+            "@test",
+            "@test:arch"
         ],
         "refactor": "rector",
         "refactor:sweep": "rector --clear-cache --config=rector-sweep.php",

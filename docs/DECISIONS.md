@@ -85,3 +85,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it out of `require` and documenting the gap: a host without the package fails when the segment loads. Moving the two fields out of the segment fieldset: breaking for a blueprint that imports them from here.
 
 **Companion.** `UAMS-Web/aether-shared#63`, built in `UAMS-Web/aether-shared#64`.
+
+## 2026-12-10: `OutboundUrlGuard` and `BaseValidationRule` move here, and `OutboundUrlEgressGuard` stays in the site (UAMS-Web/uams-statamic#1926)
+
+**Decision.** `App\Support\Http\OutboundUrlGuard` becomes `UAMSWeb\Aether\Shared\Http\OutboundUrlGuard`, and `App\Rules\BaseRules\BaseValidationRule` becomes `UAMSWeb\Aether\Shared\Rules\BaseValidationRule`, each with its tests. Only the namespace changes: behavior, method names and messages are as they were in the site. `App\Support\Http\OutboundUrlEgressGuard`, which sits beside the guard in the site, does not move.
+
+**Why.** Both classes have more than one consumer: the site, and the clinical classes `UAMS-Web/aether-clinical#15` moves, which call the guard and extend the rule base. Neither names an `App\` class, so neither brings site code with it. `OutboundUrlEgressGuard` is the site's answer to the `EgressGuard` contract that `uams-web/aether-fieldtypes` declares: it adapts the guard to that contract, and the site's `MapsServiceProvider` binds it. Which guard answers the contract is the host's choice, made where the binding is made, and the adapter has no other caller, so it stays with the binding.
+
+**Rejected.** Moving `OutboundUrlEgressGuard` here too: the binding would stay in the site either way, so the package would carry an adapter only one host binds. Binding the contract from this package's provider: it would choose the egress policy for every host that installs the package. Copying the guard into each add-on that calls it: two copies of security-sensitive code that drift apart.
+
+**Companion.** UAMS-Web/uams-statamic#1926 (the move, and the host pull request that repoints the site and deletes its copies once this package is tagged); `UAMS-Web/aether-clinical#15` (the clinical classes that wait on these two).
+
+## 2026-12-10: The architecture test runs outside the timed test band (UAMS-Web/aether-shared#99)
+
+**Decision.** `tests/Unit/ArchitectureTest.php` moves to `tests/Architecture/`, its own `Architecture` suite. `composer test`, which the shared chain's `pest` job runs and whose JUnit report the slowest-class share check reads, no longer runs it; `composer test:arch` and the `Architecture tests` job in `ci.yml` do, and `composer ci` and `composer test:serial` include it. The rules, their controls and what they enforce are unchanged. Decided by the project owner on 2026-12-10 as the interim measure, with the shared gate's own fix filed against `UAMS-Web/uams-claude-skills`.
+
+**Why.** Each `arch()` rule that names a namespace in `toUse()` pays a once-per-process warm-up of about 4 s for that namespace, whichever test names it first: measured in a probe, `not->toUse('Illuminate')` took 4.18 s, `not->toUse('Statamic')` 3.84 s, and the same two together, run third, 0.01 s. That cost is not test work, and splitting the file repeats it rather than dividing it. Once the moved `OutboundUrlGuardTest` took the band past the check's 10 s floor, the class read as 40.84% of the band against a 25% ceiling and failed the `pest` job with every test passing.
+
+**Rejected.** Splitting the class: the warm-up follows the first rule naming each namespace. Raising the ceiling or the floor: both are inputs of the shared chain and would loosen the check for every class. Replacing the `toUse()` rule with a static read of the modifier files' `use` lines: it weakens a rule to suit a timing gate, when the gate is what misreads the cost.
+
+**Companion.** `UAMS-Web/aether-shared#98` (the change), and the `UAMS-Web/uams-claude-skills` issue that gives architecture tests their own band in `check-slowest-class.php`.
