@@ -105,3 +105,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Splitting the class: the warm-up follows the first rule naming each namespace. Raising the ceiling or the floor: both are inputs of the shared chain and would loosen the check for every class. Replacing the `toUse()` rule with a static read of the modifier files' `use` lines: it weakens a rule to suit a timing gate, when the gate is what misreads the cost.
 
 **Companion.** `UAMS-Web/aether-shared#98` (the change), and the `UAMS-Web/uams-claude-skills` issue that gives architecture tests their own band in `check-slowest-class.php`.
+
+## 2026-12-11: The add-on is MIT licensed, ahead of UAMS legal's decision (UAMS-Web/aether-shared#106)
+
+**Decision.** `uams-web/aether-shared` is MIT licensed: a `LICENSE` file with the MIT text and the copyright line `Copyright (c) 2026 University of Arkansas for Medical Sciences`, `"license": "MIT"` in `composer.json`, and the README's License section pointing at the file. The text is byte-identical to the one in `UAMS-Web/aether-redirects`.
+
+**Why.** The other Aether add-ons are MIT licensed, and the add-ons this package serves require it by name. One license across them avoids a package in the set that nobody may redistribute. `UAMS-Web/uams-statamic#261` is open and no longer gates the choice; the file can change if UAMS legal decides otherwise.
+
+**Rejected.** Waiting for UAMS legal: it leaves a public package with no declared license. A different license from the sibling add-ons: it would make the set inconsistent.
+
+**Companion.** `UAMS-Web/aether-redirects` (the precedent), `UAMS-Web/uams-statamic#261`.
