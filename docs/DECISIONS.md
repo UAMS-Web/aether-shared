@@ -125,3 +125,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** A local `--mutate` run for each pull request: it is not the run the rule asks for and cannot be read back by a reviewer. Merging those pull requests with the mutation item deferred: it leaves new classes with no mutation result.
 
 **Companion.** `UAMS-Web/aether-shared#104` and `#105`, which close against this job's result.
+
+## 2026-12-12: The entry password verifier lives in this package (UAMS-Web/aether-shared#116)
+
+**Decision.** `PasswordVerifier` moves from `aether-wordpress-importer` to `UAMSWeb\Aether\Shared\Entries\PasswordVerifier`, behavior unchanged: hashed-only, a non-hash denied and logged, the origin entry's `visibility_password` read with `get()`. Decided with `UAMS-Web/uams-statamic#2002`.
+
+**Why.** The entry access gate and any later home for it should read the verifier from a shared place, not from a migration tool. This package already owns the fieldset that defines `visibility_password`. A search of the organization found one caller outside the importer, the site's `ProtectEntry` middleware.
+
+**Rejected.** Leaving it in the importer: the site's gate would depend on a tool that is meant to be removed. Changing what it accepts: out of scope for a move.
+
+**Companion.** `UAMS-Web/uams-statamic#2011` (the site switch) and `UAMS-Web/aether-wordpress-importer#735` (removing the importer's copy), both blocked behind the release that carries this class.
