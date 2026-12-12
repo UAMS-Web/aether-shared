@@ -91,12 +91,13 @@ it('carries neither delivered job in ci.yml', function (): void {
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
 
-it('passes mutate: false in ci.yml until the add-on has code', function (): void {
+it("runs the chain's mutate job over src now that the add-on has code", function (): void {
     // Read the workflow, so a change to the call there fails here
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 
-    // Expect the call to turn the mutate job off
-    expect($workflow)->toContain('mutate: false');
+    // Expect the call to leave the mutate job on and to name src as what it mutates
+    expect($workflow)->not->toContain('mutate: false')
+        ->and($workflow)->toContain('mutate-paths: src');
 });
 
 it('links the files it points readers to, and they exist', function (): void {
