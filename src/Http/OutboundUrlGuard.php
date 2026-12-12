@@ -169,6 +169,8 @@ final class OutboundUrlGuard
         array $privateNetworkHosts = []
     ): Response {
         // Follow up to $maxRedirects hops, re-validating and re-pinning each one.
+        // A decrement never passes the limit, so that mutant loops until the run times out and no test can end it.
+        // @pest-mutate-ignore: PostIncrementToPostDecrement
         for ($hop = 0; $hop <= $maxRedirects; $hop++) {
             // Pin this hop's connection to its own vetted public IP. Throws when
             // the host does not resolve to a public address (closing F1) and
