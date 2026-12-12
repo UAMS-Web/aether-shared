@@ -105,6 +105,20 @@ it('loads the message for the locale it is given', function (): void {
         ->and(app('translator')->has('statamic::validation.locale_rule', 'en', false))->toBeFalse();
 });
 
+it('adds the message for a locale even when the fallback locale already defines the key', function (): void {
+    // Define the key the way the host's language file does, in the fallback locale only
+    $translator = app('translator');
+    $translator->load('statamic', 'validation', 'en');
+    $translator->addLines(['validation.fallback_rule' => 'The English wording.'], 'en', 'statamic');
+
+    // Register the same key for another locale
+    app(ValidationRuleRegistry::class)->register('fallback_rule', EvenLengthRule::class, null, 'The Spanish-locale wording.', 'es');
+
+    // Expect that locale to get the add-on's wording and the fallback to stay as defined
+    expect(trans('statamic::validation.fallback_rule', [], 'es'))->toBe('The Spanish-locale wording.')
+        ->and(trans('statamic::validation.fallback_rule', [], 'en'))->toBe('The English wording.');
+});
+
 it('refuses a class that is not a validation rule, naming the rule and the class', function (): void {
     expect(fn () => app(ValidationRuleRegistry::class)->register('bad_rule', stdClass::class))
         ->toThrow(InvalidArgumentException::class, 'The rule class stdClass for "bad_rule" does not implement Illuminate\Contracts\Validation\ValidationRule.');
