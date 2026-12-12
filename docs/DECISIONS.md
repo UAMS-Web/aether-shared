@@ -115,3 +115,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Waiting for UAMS legal: it leaves a public package with no declared license. A different license from the sibling add-ons: it would make the set inconsistent.
 
 **Companion.** `UAMS-Web/aether-redirects` (the precedent), `UAMS-Web/uams-statamic#261`.
+
+## 2026-12-11: The chain's mutate job runs over `src/` (UAMS-Web/aether-shared#104)
+
+**Decision.** `ci.yml` no longer passes `mutate: false` to the shared chain, and `mutate-paths: src` stays. The chain's `mutate` job runs on pull requests over the changed files and on a manual run over everything. The 2026-11-29 entry's line that `mutate: false` stays until the add-on has code is met: `src/` holds the shared classes. Decided by the project owner on 2026-12-11.
+
+**Why.** Pull requests that add a class (`UAMS-Web/aether-shared#104`, `#105`) ask for a mutation run with no unexplained survivor, and the repository's own rule for a public repository is that mutation runs in Actions, not on a developer machine. With the job off there was nothing to read the result from.
+
+**Rejected.** A local `--mutate` run for each pull request: it is not the run the rule asks for and cannot be read back by a reviewer. Merging those pull requests with the mutation item deferred: it leaves new classes with no mutation result.
+
+**Companion.** `UAMS-Web/aether-shared#104` and `#105`, which close against this job's result.

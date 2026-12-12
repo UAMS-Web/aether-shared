@@ -179,6 +179,8 @@ class IptcDigitalSourceValueResolver
             $trimmed = trim($preset);
 
             // Split on the first underscore only to take the type prefix
+            // A limit of 3 splits the same first segment off, so it cannot change the result.
+            // @pest-mutate-ignore: IncrementInteger
             $segment = explode(
                 '_',
                 $trimmed,
@@ -206,6 +208,8 @@ class IptcDigitalSourceValueResolver
         $origin = $data['origin_type'] ?? null;
 
         // Check whether primary origin is set to a non-empty string
+        // The match below returns null for any origin it does not name, so removing this return changes nothing.
+        // @pest-mutate-ignore: RemoveEarlyReturn
         if (! self::isNonEmptyString($origin)) {
             // Cannot branch to origin-specific rules without an origin
             return null;
@@ -239,7 +243,11 @@ class IptcDigitalSourceValueResolver
         // Check whether the resolved type key is null or empty
         if (
             $value === null
-            || $value === ''
+            || (
+                // An empty key builds DigitalSource, which is no IPTC member, so it reaches the same empty result.
+                // @pest-mutate-ignore: EmptyStringToNotEmpty
+                $value === ''
+            )
         ) {
             // Omit a URL when the resolved type is absent
             return '';
@@ -261,6 +269,8 @@ class IptcDigitalSourceValueResolver
             $fallbackMemberName = 'DigitalArtDigitalSource';
 
             // Return the fallback URL when the fallback member is valid
+            // The fallback member is valid in the installed enumeration, so the empty string cannot be reached.
+            // @pest-mutate-ignore: EmptyStringToNotEmpty
             return self::isValidIptcDigitalSourceMember($fallbackMemberName)
                 ? 'https://schema.org/'.$fallbackMemberName
                 : '';
@@ -273,6 +283,8 @@ class IptcDigitalSourceValueResolver
             $fallbackMemberName = 'MinorHumanEditsDigitalSource';
 
             // Return the fallback URL when the fallback member is valid
+            // The fallback member is valid in the installed enumeration, so the empty string cannot be reached.
+            // @pest-mutate-ignore: EmptyStringToNotEmpty
             return self::isValidIptcDigitalSourceMember($fallbackMemberName)
                 ? 'https://schema.org/'.$fallbackMemberName
                 : '';
@@ -662,6 +674,8 @@ class IptcDigitalSourceValueResolver
         }
 
         // Return true when the member advertises IPTCDigitalSourceEnumeration type
+        // The types are non-numeric strings, which compare loosely equal only when identical, so strict mode changes nothing.
+        // @pest-mutate-ignore: TrueToFalse
         return \in_array(
             'IPTCDigitalSourceEnumeration',
             $member->type(),
