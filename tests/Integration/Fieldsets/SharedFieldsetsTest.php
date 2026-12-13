@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Validation\ValidationException;
 use Statamic\Facades\Fieldset;
 use Statamic\Facades\YAML;
+use Statamic\Fields\Fields;
 use Statamic\Fields\Fieldset as FieldsetInstance;
 use Statamic\Fields\Fieldtype;
 use UAMSWeb\Aether\Shared\ServiceProvider;
@@ -287,6 +289,44 @@ it('shows the password fields only while "Editors Only" is off', function (): vo
         ->and(sharedStatusField('visibility_password')['if'] ?? null)
         ->toBe(['editors_only' => 'equals false', 'password_protected' => 'equals true']);
 });
+
+it('keeps the password settings saved while "Editors Only" hides them', function (): void {
+    // Expect both fields to be submitted while hidden, so an entry that leaves "Editors Only" is still protected
+    expect(sharedStatusField('password_protected')['always_save'] ?? null)->toBeTrue()
+        ->and(sharedStatusField('visibility_password')['always_save'] ?? null)->toBeTrue();
+});
+
+it('requires a password only when the entry is protected and not "Editors Only"', function (bool $editorsOnly, bool $protected, array $refused): void {
+    // Build the submission the Control Panel sends, which now carries a hidden, empty password
+    $fields = new Fields([
+        ['handle' => 'editors_only', 'field' => sharedStatusField('editors_only')],
+        ['handle' => 'password_protected', 'field' => sharedStatusField('password_protected')],
+        ['handle' => 'visibility_password', 'field' => sharedStatusField('visibility_password')],
+    ]);
+    $submitted = $fields->addValues([
+        'editors_only' => $editorsOnly,
+        'password_protected' => $protected,
+        'visibility_password' => null,
+    ]);
+    if (! $submitted instanceof Fields) {
+        throw new LogicException('Adding values did not return the fields.');
+    }
+
+    // Validate it and collect the names of the refused fields
+    $errors = [];
+    try {
+        $submitted->validate();
+    } catch (ValidationException $validationException) {
+        $errors = array_keys($validationException->errors());
+    }
+
+    // Expect the empty password to be refused only where the editor can see the field and needs it
+    expect($errors)->toBe($refused);
+})->with([
+    'not protected' => [false, false, []],
+    'protected' => [false, true, ['visibility_password']],
+    'protected and editors-only' => [true, true, []],
+]);
 
 it('resolves every reference one shared field makes to another', function (): void {
     $checked = 0;

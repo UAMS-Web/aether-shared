@@ -30,6 +30,7 @@ fields:
       display: 'Password Protected'
       instructions: 'Only visible to those who know the password'
       localizable: false
+      always_save: true
       if:
         editors_only: 'equals false'
   -
@@ -45,12 +46,14 @@ fields:
         To update the password, re-enter a new one.
       input_type: password
       localizable: false
+      always_save: true
       if:
         editors_only: 'equals false'
         password_protected: 'equals true'
       validate:
-        - required
         - sometimes
+        - 'exclude_if:editors_only,true'
+        - 'required_if:password_protected,true'
   -
     handle: is_password_hashed
     field: aether-shared::uamsweb_common.is_password_hashed
