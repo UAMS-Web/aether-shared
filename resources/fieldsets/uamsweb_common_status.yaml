@@ -1,31 +1,16 @@
 title: 'UAMSWeb Common Reusable Fields, Status and Visibility'
 fields:
   -
-    handle: status_and_visibility
+    handle: private
     field:
-      options:
-        -
-          key: draft
-          value: "Draft\_— Not ready to publish"
-        -
-          key: pending
-          value: "Pending\_— Waiting for review before publishing"
-        -
-          key: private
-          value: "Private\_— Only visible to site admins and editors"
-        -
-          key: scheduled
-          value: "Scheduled\_— Publish automatically on a chosen date"
-        -
-          key: published
-          value: "Published\_— Visible to everyone"
-      default: draft
-      type: select
-      display: 'Status and Visibility'
+      type: toggle
+      display: 'Private'
+      instructions: 'Only visible to site admins and editors'
+      default: false
       localizable: false
-      validate:
-        - required
-      hide_display: true
+      always_save: true
+      if:
+        published: 'equals true'
   -
     handle: date
     field:
@@ -39,20 +24,6 @@ fields:
         - sometimes
       localizable: false
   -
-    handle: date_scheduled
-    field:
-      type: date
-      display: 'Publish Date'
-      time_enabled: true
-      default: now
-      if:
-        status_and_visibility: 'equals scheduled'
-      required: true
-      validate:
-        - required
-        - sometimes
-      localizable: false
-  -
     handle: password_protected
     field:
       type: toggle
@@ -60,7 +31,7 @@ fields:
       instructions: 'Only visible to those who know the password'
       localizable: false
       if:
-        status_and_visibility: 'contains_any draft,pending,scheduled,published'
+        private: 'equals false'
   -
     handle: visibility_password
     field:
@@ -75,7 +46,7 @@ fields:
       input_type: password
       localizable: false
       if:
-        status_and_visibility: 'contains_any draft,pending,scheduled,published'
+        private: 'equals false'
         password_protected: 'equals true'
       validate:
         - required

@@ -135,3 +135,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it in the importer: the site's gate would depend on a tool that is meant to be removed. Changing what it accepts: out of scope for a move.
 
 **Companion.** `UAMS-Web/uams-statamic#2011` (the site switch) and `UAMS-Web/aether-wordpress-importer#735` (removing the importer's copy), both blocked behind the release that carries this class.
+
+## 2026-12-13: An entry's state is the Published and Private switches (UAMS-Web/aether-shared#124)
+
+**Decision.** `uamsweb_common_status` drops `status_and_visibility` and `date_scheduled` and adds a `private` toggle, off by default and shown only while Statamic's "Published" switch is on. The password fields show only while `private` is off. `private` sets `always_save`, so it keeps its value while hidden. Decided by the project owner on 2026-12-12 and recorded on the ticket; `always_save` is the implementation choice made with the change.
+
+**Why.** Publishing state has one control, Statamic's own, and its publish permission stops a user without that permission from publishing. Without `always_save`, the Control Panel leaves a hidden field out of the save and the entry loses the value, so unpublishing a private entry and publishing it again would make it public.
+
+**Rejected.** A status select as the only control, and the same select without `scheduled`: both earlier decisions of 2026-12-12, replaced by this one. A review or approval state: none until a need is demonstrated.
+
+**Companion.** `UAMS-Web/aether-publishing#30`, `UAMS-Web/uams-statamic#2037` and `UAMS-Web/aether-wordpress-importer#744`.

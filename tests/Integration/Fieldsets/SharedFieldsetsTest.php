@@ -92,7 +92,7 @@ function sharedFieldsets(): array
             'map', 'caption', 'height', 'zoom',
         ],
         'uamsweb_common_status' => [
-            'status_and_visibility', 'date', 'date_scheduled', 'password_protected', 'visibility_password',
+            'private', 'date', 'password_protected', 'visibility_password',
             'is_password_hashed',
         ],
         'uamsweb_common_video' => [
@@ -245,13 +245,47 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 186 fields in 23 fieldsets', function (): void {
+it('serves 185 fields in 23 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
     // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), the
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
-    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90)
+    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Private" switch replaced
+    // the status field and its scheduled date (UAMS-Web/aether-shared#124)
     expect(sharedFieldsets())->toHaveCount(23)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(186);
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(185);
+});
+
+/**
+ * The config of one field in the shared status fieldset.
+ *
+ * @return array<array-key, mixed>
+ */
+function sharedStatusField(string $handle): array
+{
+    foreach ((array) (sharedFieldsetContents('uamsweb_common_status')['fields'] ?? []) as $field) {
+        if (is_array($field) && ($field['handle'] ?? null) === $handle && is_array($field['field'] ?? null)) {
+            return $field['field'];
+        }
+    }
+
+    throw new LogicException("The status fieldset has no field {$handle}.");
+}
+
+it('makes "Private" an off-by-default switch that shows only while Published is on', function (): void {
+    // Expect a toggle that is off by default and keeps its value while hidden, so unpublishing an entry
+    // and publishing it again does not make a private entry public
+    expect(sharedStatusField('private'))->toMatchArray([
+        'type' => 'toggle',
+        'default' => false,
+        'always_save' => true,
+        'if' => ['published' => 'equals true'],
+    ]);
+});
+
+it('shows the password fields only while "Private" is off', function (): void {
+    expect(sharedStatusField('password_protected')['if'] ?? null)->toBe(['private' => 'equals false'])
+        ->and(sharedStatusField('visibility_password')['if'] ?? null)
+        ->toBe(['private' => 'equals false', 'password_protected' => 'equals true']);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
