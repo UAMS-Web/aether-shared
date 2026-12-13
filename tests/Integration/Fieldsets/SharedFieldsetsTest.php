@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Validation\ValidationException;
 use Statamic\Facades\Fieldset;
 use Statamic\Facades\YAML;
+use Statamic\Fields\Fields;
 use Statamic\Fields\Fieldset as FieldsetInstance;
 use Statamic\Fields\Fieldtype;
 use UAMSWeb\Aether\Shared\ServiceProvider;
@@ -92,7 +94,7 @@ function sharedFieldsets(): array
             'map', 'caption', 'height', 'zoom',
         ],
         'uamsweb_common_status' => [
-            'status_and_visibility', 'date', 'date_scheduled', 'password_protected', 'visibility_password',
+            'editors_only', 'date', 'password_protected', 'visibility_password',
             'is_password_hashed',
         ],
         'uamsweb_common_video' => [
@@ -245,14 +247,86 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 186 fields in 23 fieldsets', function (): void {
+it('serves 185 fields in 23 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
     // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), the
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
-    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90)
+    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Editors Only" switch replaced
+    // the status field and its scheduled date (UAMS-Web/aether-shared#124)
     expect(sharedFieldsets())->toHaveCount(23)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(186);
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(185);
 });
+
+/**
+ * The config of one field in the shared status fieldset.
+ *
+ * @return array<array-key, mixed>
+ */
+function sharedStatusField(string $handle): array
+{
+    foreach ((array) (sharedFieldsetContents('uamsweb_common_status')['fields'] ?? []) as $field) {
+        if (is_array($field) && ($field['handle'] ?? null) === $handle && is_array($field['field'] ?? null)) {
+            return $field['field'];
+        }
+    }
+
+    throw new LogicException("The status fieldset has no field {$handle}.");
+}
+
+it('makes "Editors Only" an off-by-default switch that shows only while Published is on', function (): void {
+    // Expect a toggle that is off by default and keeps its value while hidden, so unpublishing an entry
+    // and publishing it again does not open an editors-only entry to the public
+    expect(sharedStatusField('editors_only'))->toMatchArray([
+        'type' => 'toggle',
+        'default' => false,
+        'always_save' => true,
+        'if' => ['published' => 'equals true'],
+    ]);
+});
+
+it('shows the password fields only while "Editors Only" is off', function (): void {
+    expect(sharedStatusField('password_protected')['if'] ?? null)->toBe(['editors_only' => 'equals false'])
+        ->and(sharedStatusField('visibility_password')['if'] ?? null)
+        ->toBe(['editors_only' => 'equals false', 'password_protected' => 'equals true']);
+});
+
+it('keeps the password settings saved while "Editors Only" hides them', function (): void {
+    // Expect both fields to be submitted while hidden, so an entry that leaves "Editors Only" is still protected
+    expect(sharedStatusField('password_protected')['always_save'] ?? null)->toBeTrue()
+        ->and(sharedStatusField('visibility_password')['always_save'] ?? null)->toBeTrue();
+});
+
+it('requires a password only when the entry is protected and not "Editors Only"', function (bool $editorsOnly, bool $protected, array $refused): void {
+    // Build the submission the Control Panel sends, which now carries a hidden, empty password
+    $fields = new Fields([
+        ['handle' => 'editors_only', 'field' => sharedStatusField('editors_only')],
+        ['handle' => 'password_protected', 'field' => sharedStatusField('password_protected')],
+        ['handle' => 'visibility_password', 'field' => sharedStatusField('visibility_password')],
+    ]);
+    $submitted = $fields->addValues([
+        'editors_only' => $editorsOnly,
+        'password_protected' => $protected,
+        'visibility_password' => null,
+    ]);
+    if (! $submitted instanceof Fields) {
+        throw new LogicException('Adding values did not return the fields.');
+    }
+
+    // Validate it and collect the names of the refused fields
+    $errors = [];
+    try {
+        $submitted->validate();
+    } catch (ValidationException $validationException) {
+        $errors = array_keys($validationException->errors());
+    }
+
+    // Expect the empty password to be refused only where the editor can see the field and needs it
+    expect($errors)->toBe($refused);
+})->with([
+    'not protected' => [false, false, []],
+    'protected' => [false, true, ['visibility_password']],
+    'protected and editors-only' => [true, true, []],
+]);
 
 it('resolves every reference one shared field makes to another', function (): void {
     $checked = 0;

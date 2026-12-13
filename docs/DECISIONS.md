@@ -135,3 +135,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it in the importer: the site's gate would depend on a tool that is meant to be removed. Changing what it accepts: out of scope for a move.
 
 **Companion.** `UAMS-Web/uams-statamic#2011` (the site switch) and `UAMS-Web/aether-wordpress-importer#735` (removing the importer's copy), both blocked behind the release that carries this class.
+
+## 2026-12-13: An entry's state is the Published and Editors Only switches (UAMS-Web/aether-shared#124)
+
+**Decision.** `uamsweb_common_status` drops `status_and_visibility` and `date_scheduled` and adds an `editors_only` toggle labeled "Editors Only", off by default and shown only while Statamic's "Published" switch is on. Site admins see these entries too. The password fields show only while `editors_only` is off. `editors_only`, `password_protected` and `visibility_password` set `always_save`, so each keeps its value while hidden, and the password is required only when `password_protected` is on and `editors_only` is off. The switches were decided by the project owner on 2026-12-12 and the name on 2026-12-13, both recorded on the ticket; `always_save` on the first was the implementation choice made with the change, and on the password fields the project owner's decision of 2026-12-13.
+
+**Why.** Publishing state has one control, Statamic's own, and its publish permission stops a user without it from publishing. Without `always_save`, the Control Panel leaves a hidden field out of the save and the entry loses the value, so unpublishing an editors-only entry and publishing it again would open it to the public. The same goes for the password of a protected entry switched to "Editors Only" and back. A submitted empty password fails a plain `required` rule, which would block every save of an unprotected entry, so the rule is `required_if`.
+
+**Rejected.** The name "Private" and the handle `private`: Statamic entries already have a built-in `private` value, taken from the collection's date behavior, so templates and queries read that and not the field. A status select as the only control, and the same select without `scheduled`: both earlier decisions of 2026-12-12. A review or approval state: none until a need is demonstrated.
+
+**Companion.** `UAMS-Web/aether-publishing#30`, `UAMS-Web/uams-statamic#2037` and `UAMS-Web/aether-wordpress-importer#744`.
