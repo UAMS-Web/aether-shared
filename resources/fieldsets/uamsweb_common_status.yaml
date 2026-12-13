@@ -1,11 +1,11 @@
 title: 'UAMSWeb Common Reusable Fields, Status and Visibility'
 fields:
   -
-    handle: private
+    handle: editors_only
     field:
       type: toggle
-      display: 'Private'
-      instructions: 'Only visible to site admins and editors'
+      display: 'Editors Only'
+      instructions: 'Only visible to editors and site admins'
       default: false
       localizable: false
       always_save: true
@@ -31,7 +31,7 @@ fields:
       instructions: 'Only visible to those who know the password'
       localizable: false
       if:
-        private: 'equals false'
+        editors_only: 'equals false'
   -
     handle: visibility_password
     field:
@@ -46,7 +46,7 @@ fields:
       input_type: password
       localizable: false
       if:
-        private: 'equals false'
+        editors_only: 'equals false'
         password_protected: 'equals true'
       validate:
         - required

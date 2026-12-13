@@ -92,7 +92,7 @@ function sharedFieldsets(): array
             'map', 'caption', 'height', 'zoom',
         ],
         'uamsweb_common_status' => [
-            'private', 'date', 'password_protected', 'visibility_password',
+            'editors_only', 'date', 'password_protected', 'visibility_password',
             'is_password_hashed',
         ],
         'uamsweb_common_video' => [
@@ -249,7 +249,7 @@ it('serves 185 fields in 23 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
     // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), the
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
-    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Private" switch replaced
+    // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Editors Only" switch replaced
     // the status field and its scheduled date (UAMS-Web/aether-shared#124)
     expect(sharedFieldsets())->toHaveCount(23)
         ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(185);
@@ -271,10 +271,10 @@ function sharedStatusField(string $handle): array
     throw new LogicException("The status fieldset has no field {$handle}.");
 }
 
-it('makes "Private" an off-by-default switch that shows only while Published is on', function (): void {
+it('makes "Editors Only" an off-by-default switch that shows only while Published is on', function (): void {
     // Expect a toggle that is off by default and keeps its value while hidden, so unpublishing an entry
-    // and publishing it again does not make a private entry public
-    expect(sharedStatusField('private'))->toMatchArray([
+    // and publishing it again does not open an editors-only entry to the public
+    expect(sharedStatusField('editors_only'))->toMatchArray([
         'type' => 'toggle',
         'default' => false,
         'always_save' => true,
@@ -282,10 +282,10 @@ it('makes "Private" an off-by-default switch that shows only while Published is 
     ]);
 });
 
-it('shows the password fields only while "Private" is off', function (): void {
-    expect(sharedStatusField('password_protected')['if'] ?? null)->toBe(['private' => 'equals false'])
+it('shows the password fields only while "Editors Only" is off', function (): void {
+    expect(sharedStatusField('password_protected')['if'] ?? null)->toBe(['editors_only' => 'equals false'])
         ->and(sharedStatusField('visibility_password')['if'] ?? null)
-        ->toBe(['private' => 'equals false', 'password_protected' => 'equals true']);
+        ->toBe(['editors_only' => 'equals false', 'password_protected' => 'equals true']);
 });
 
 it('resolves every reference one shared field makes to another', function (): void {
