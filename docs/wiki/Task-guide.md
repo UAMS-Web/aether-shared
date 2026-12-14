@@ -3,7 +3,7 @@ Another Aether add-on needs a field or utility that Aether Shared will hold, and
 ## Steps
 
 1. Require the package from the add-on's repository: `composer require uams-web/aether-shared`. The package is not on Packagist yet, so first add a path repository for it, as [the development guide](https://github.com/UAMS-Web/aether-shared/blob/main/docs/DEVELOPMENT.md) shows.
-2. Keep the constraint compatible with the package's floors: PHP 8.4 or later and Statamic 6.35 or later.
+2. Keep the constraint compatible with the package's floors: PHP 8.4 or later and Statamic 6.43.2 or later.
 3. Import shared classes from the `UAMSWeb\Aether\Shared` namespace; the [Reference](Reference.md) lists them. The package requires `uams-web/aether-enums`, since v0.6.0 `uams-web/aether-fieldtypes`, and since v0.7.0 `uams-web/aether-geography`, so Composer installs them alongside.
 4. Run the add-on's own tests with the package installed, and [check that the package loaded](Walkthrough.md) in a host install.
 
