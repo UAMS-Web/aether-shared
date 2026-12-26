@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1184bd69b1ac600faf645134ed55d3c7",
+    "content-hash": "47cf456ad63fb9241db8410c25874997",
     "packages": [
         {
             "name": "ajthinking/archetype",
@@ -9713,6 +9713,70 @@
                 "source": "https://github.com/UAMS-Web/aether-geography"
             },
             "time": "2026-12-07T16:30:04+00:00"
+        },
+        {
+            "name": "uams-web/aether-scss-importer",
+            "version": "v0.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/UAMS-Web/aether-scss-importer.git",
+                "reference": "2b08d2728c99e722b3d780101e5f9450619b2bb4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/UAMS-Web/aether-scss-importer/zipball/2b08d2728c99e722b3d780101e5f9450619b2bb4",
+                "reference": "2b08d2728c99e722b3d780101e5f9450619b2bb4",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4",
+                "statamic/cms": "^6.43.2"
+            },
+            "require-dev": {
+                "cweagans/composer-patches": "^2.0",
+                "larastan/larastan": "^3.13",
+                "laravel/pint": "^1.32",
+                "pestphp/pest": "^5.3",
+                "pestphp/pest-plugin-phpstan": "^5.2",
+                "rector/rector": "^2.7",
+                "uams-web/patches-pest-plugin-mutate": "^1.4.0"
+            },
+            "type": "library",
+            "extra": {
+                "composer-exit-on-patch-failure": true
+            },
+            "autoload": {
+                "psr-4": {
+                    "UAMSWeb\\Aether\\ScssImporter\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "UAMS Web Services"
+                },
+                {
+                    "name": "Josh Daugherty",
+                    "role": "Web Developer"
+                }
+            ],
+            "description": "Sass importer that adds the general SCSS of installed Statamic add-ons to a host Vite build.",
+            "homepage": "https://github.com/UAMS-Web/aether-scss-importer",
+            "keywords": [
+                "sass",
+                "scss",
+                "statamic",
+                "vite"
+            ],
+            "support": {
+                "issues": "https://github.com/UAMS-Web/aether-scss-importer/issues",
+                "source": "https://github.com/UAMS-Web/aether-scss-importer"
+            },
+            "time": "2026-12-26T01:45:32+00:00",
+            "published-time": "2026-12-26T03:51:54+00:00"
         },
         {
             "name": "ueberdosis/tiptap-php",

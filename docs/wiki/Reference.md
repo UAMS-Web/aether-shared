@@ -5,6 +5,7 @@ What the package provides. It has no settings, tags, commands or permissions of 
 | Package name | `uams-web/aether-shared` | The name Composer requires. |
 | Namespace | `UAMSWeb\Aether\Shared`, mapped to `src/` | Where the shared classes live. |
 | Service provider | `UAMSWeb\Aether\Shared\ServiceProvider` | Registered by discovery through `extra.laravel.providers`. It registers the Control Panel build, and Statamic serves the fieldsets in `resources/fieldsets` under the `aether-shared` namespace. |
+| Sass importer | `uams-web/aether-scss-importer`, required since v0.16.0 | Installed with this package, so a site that installs any add-on requiring it finds the importer under `vendor/uams-web/aether-scss-importer/` and registers it in its Vite build. This package declares no SCSS of its own. |
 | Control Panel build | `resources/js/cp.js` and `resources/css/cp.css`, built into `resources/dist` | Loaded in the Control Panel. The built files are committed, because a Composer install does not run npm. |
 
 ## Shared fieldsets
