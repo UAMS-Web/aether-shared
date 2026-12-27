@@ -51,6 +51,11 @@
                 "removeformat", "strikethrough", "videographer", "Videographer", "təˈmeɪtoʊ"
             ]
         },
+        // A product name (DALL-E) and an image-editing term, in help text copied unchanged from the site.
+        {
+            "filename": "resources/fieldsets/digital_source_type_questions.yaml",
+            "words": ["DALL", "outpainting"]
+        },
         // Statamic's terms for a set of fields and for field types, its directory name (`resources/fieldsets`) and the handle
         // prefix of the moved fieldsets, in the test, the README, the wiki and the decision log, where a vendor name also appears. The test also
         // names the `aether-geography` fieldset `uamsweb_creativework_location`, whose Schema.org spelling cannot be reworded.
