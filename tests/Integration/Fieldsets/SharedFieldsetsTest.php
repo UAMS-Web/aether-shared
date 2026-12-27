@@ -6,9 +6,11 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use Statamic\Facades\Fieldset;
 use Statamic\Facades\YAML;
+use Statamic\Fields\Field;
 use Statamic\Fields\Fields;
 use Statamic\Fields\Fieldset as FieldsetInstance;
 use Statamic\Fields\Fieldtype;
+use Statamic\Fieldtypes\Group;
 use UAMSWeb\Aether\Shared\ServiceProvider;
 
 covers(ServiceProvider::class);
@@ -17,7 +19,8 @@ covers(ServiceProvider::class);
  * The shared page-builder fieldsets the add-on serves under the `aether-shared` namespace
  * (UAMS-Web/aether-shared#39), the 23 fields nothing referenced that joined them
  * (UAMS-Web/aether-shared#49), and the 16 leftover shared fields in four more fieldsets
- * (UAMS-Web/aether-shared#81). Each keeps the handles it had in the host, so only the
+ * (UAMS-Web/aether-shared#81), and the 22 digital source type fields the video segment needs
+ * (UAMS-Web/aether-shared#156). Each keeps the handles it had in the host, so only the
  * namespace a field is served under changes.
  *
  * @command  vendor/bin/pest tests/Integration/Fieldsets/SharedFieldsetsTest.php
@@ -31,6 +34,16 @@ covers(ServiceProvider::class);
 function sharedFieldsets(): array
 {
     return [
+        'digital_source_type' => [
+            'digital_source_type_preset_text', 'digital_source_type_text', 'digital_source_type_preset_portrait',
+            'digital_source_type_portrait', 'digital_source_type_preset_image', 'digital_source_type_image',
+            'digital_source_type_preset_audio', 'digital_source_type_audio', 'digital_source_type_preset_video',
+            'digital_source_type_video', 'digital_source_type_preset_document', 'digital_source_type_document',
+        ],
+        'digital_source_type_questions' => [
+            'is_composite', 'composite_type', 'origin_type', 'is_computational', 'is_screen_capture',
+            'digitized_medium', 'ai_type', 'is_data_driven', 'has_gen_ai_edits', 'enhancement_type',
+        ],
         'uamsweb_audio_segment_local_file' => [
             'file', 'file_alternate', 'title_override', 'excerpt_override', 'preload', 'loop',
         ],
@@ -247,14 +260,15 @@ it('serves each shared fieldset under the add-on namespace', function (string $f
     expect(is_array($fields) ? array_column($fields, 'handle') : null)->toBe($handles);
 })->with(fn (): array => array_map(null, array_keys(sharedFieldsets()), array_values(sharedFieldsets())));
 
-it('serves 185 fields in 23 fieldsets', function (): void {
+it('serves 207 fields in 25 fieldsets', function (): void {
     // 140 from UAMS-Web/aether-shared#39 and the 23 unreferenced ones from UAMS-Web/aether-shared#49, less
     // `uamsweb_common.article_with_sets`, which moved to the page builder (UAMS-Web/aether-shared#61), the
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
     // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Editors Only" switch replaced
-    // the status field and its scheduled date (UAMS-Web/aether-shared#124)
-    expect(sharedFieldsets())->toHaveCount(23)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(185);
+    // the status field and its scheduled date (UAMS-Web/aether-shared#124), and the 22 digital source type
+    // fields in two more fieldsets (UAMS-Web/aether-shared#156)
+    expect(sharedFieldsets())->toHaveCount(25)
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(207);
 });
 
 /**
@@ -343,7 +357,31 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(85);
+    expect($checked)->toBe(103);
+});
+
+it('resolves every video segment field on a site that has no fieldset of its own', function (): void {
+    // Serve the required package's fieldsets, which its own provider does on a site
+    Fieldset::addNamespace('aether-geography', dirname(__DIR__, 3).'/vendor/uams-web/aether-geography/resources/fieldsets');
+
+    // Expect the site to have no fieldset the segment could fall back on
+    expect(Fieldset::find('digital_source_type'))->toBeNull()
+        ->and(Fieldset::find('digital_source_type_questions'))->toBeNull();
+
+    // Expect every reference to resolve; Statamic throws on the first that does not
+    $contents = sharedFieldsetContents('uamsweb_post_video_segment')['fields'] ?? [];
+    $fields = new Fields(is_array($contents) ? $contents : [])->all();
+    expect($fields->keys()->all())->toBe(sharedFieldsets()['uamsweb_post_video_segment']);
+
+    // Expect the group to open with its preset and every question, which it imports in turn
+    $field = $fields->get('digital_source_type');
+    $group = $field instanceof Field ? $field->fieldtype() : null;
+    $grouped = $group instanceof Group ? $group->fields() : null;
+    if (! $grouped instanceof Fields) {
+        throw new LogicException('The digital source type field is not a group.');
+    }
+    expect($grouped->all()->keys()->all())
+        ->toBe(['preset', ...sharedFieldsets()['digital_source_type_questions']]);
 });
 
 it('names only field types that Statamic or a required package provides', function (): void {
