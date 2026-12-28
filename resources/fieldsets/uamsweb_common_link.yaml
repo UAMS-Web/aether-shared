@@ -30,7 +30,7 @@ fields:
     field:
       type: text
       display: 'Link Accessibility Description'
-      instructions: 'This is needed for accessibility. It helps differentiate between multiple links that use the same text like "Learn more". Describe the intent of the link, like "Learn more about the ABC Department".'
+      instructions: 'Say where the link goes, for people who use a screen reader or voice control. Start with the exact words the link shows, like "Learn more about the ABC Department" for a link that shows "Learn more".'
       replicator_preview: false
       localizable: false
   -
