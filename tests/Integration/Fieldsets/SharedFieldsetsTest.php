@@ -271,6 +271,21 @@ it('serves 207 fields in 25 fieldsets', function (): void {
         ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(207);
 });
 
+it('accepts the registered MIME type of an MP3 file in the primary audio field', function (): void {
+    // Expect audio/mpeg, which league/mime-type-detection maps the mp3 extension to, so an uploaded MP3
+    // can be picked and saved (UAMS-Web/aether-shared#179)
+    $file = [];
+    foreach ((array) (sharedFieldsetContents('uamsweb_audio_segment_local_file')['fields'] ?? []) as $field) {
+        if (is_array($field) && ($field['handle'] ?? null) === 'file' && is_array($field['field'] ?? null)) {
+            $file = $field['field'];
+        }
+    }
+
+    expect($file['file_type_restrictions'] ?? null)->toBe('mime_types')
+        ->and($file['mime_types'] ?? null)->toContain('audio/mpeg')
+        ->and($file['mime_types'] ?? null)->not->toContain('audio/ogg');
+});
+
 /**
  * The config of one field in the shared status fieldset.
  *

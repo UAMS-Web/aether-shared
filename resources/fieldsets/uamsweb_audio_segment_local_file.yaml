@@ -8,6 +8,7 @@ fields:
       container: audio
       file_type_restrictions: mime_types
       mime_types:
+        - audio/mpeg
         - audio/mp3
       type: assets
       display: 'Primary MP3 Audio File'
