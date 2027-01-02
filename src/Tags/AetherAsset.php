@@ -85,6 +85,9 @@ final class AetherAsset extends Tags
         $layout = $this->context->get('current_layout');
 
         if (! is_string($layout)) {
+            // Without the return, a missing name finds no view below and still answers no
+            // owner: @joshdaugherty, review: 2027-06-28
+            // @pest-mutate-ignore: RemoveEarlyReturn
             return false;
         }
 
