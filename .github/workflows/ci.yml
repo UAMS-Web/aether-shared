@@ -77,6 +77,9 @@ jobs:
       linux-only: true
       all-platform-jobs: pest
       mutate-paths: src
+      # Raises statamic/cms and its dependencies to the newest versions composer.json allows, in the runner only,
+      # then runs PHPStan and Pest. compatibility-lowest below is the other end of the range.
+      compatibility-highest: true
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:

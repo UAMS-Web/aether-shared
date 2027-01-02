@@ -1,4 +1,4 @@
-What the package provides. It has no settings, tags, commands or permissions of its own; the classes below are for other add-ons and the site to call.
+What the package provides. It has one template tag, `{{ aether_asset:css }}`, and no settings, commands or permissions of its own; the classes below are for other add-ons and the site to call.
 
 | Item | Value | Effect |
 | --- | --- | --- |
@@ -27,7 +27,29 @@ Two references are not rewritten, because their targets stay outside this packag
 
 Since v0.17.0, `uamsweb_post_video_segment.digital_source_type` reads `aether-shared::digital_source_type.digital_source_type_video`, so a site needs no `digital_source_type` fieldset of its own. Through v0.16.0 it named that fieldset in the site, and a form with a video set failed to open where the site had none. The served fields have the handles, options and labels of the UAMS site's fieldset, so stored values stay valid there. A site whose own fieldset differs keeps its version in the video segment by copying the file to `resources/fieldsets/vendor/aether-shared/digital_source_type.yaml`, which Statamic reads in place of the served one. Fields a blueprint imports from the site's own `digital_source_type` are not affected.
 
-Since v0.6.0, the package requires `uams-web/aether-fieldtypes`, so Composer installs the fieldtypes these fields use, among them `mask_field`, `terms_search_index`, `phone`, `zip_code` and `gps`. `uamsweb_common_fad.regions` and `uamsweb_common_fad.portal_multiple` also name the `regions` and `portals` taxonomies, and `uamsweb_common_google.google_business_profile_category` names the `google_business_profile_categories` taxonomy, which the site defines.
+Since v0.6.0, the package requires `uams-web/aether-fieldtypes`, so Composer installs the fieldtypes these fields use, among them `mask_field`, `terms_search_index`, `phone`, `zip_code` and `gps`. `uamsweb_common_fad.regions` and `uamsweb_common_address.regions` also name the `regions` taxonomy, `uamsweb_common_fad.portal_multiple` names the `portals` taxonomy, and `uamsweb_common_google.google_business_profile_category` names the `google_business_profile_categories` taxonomy. The site defines all three taxonomies.
+
+## Template tag
+
+`{{ aether_asset:css }}` links an add-on's published stylesheet once per response, however many templates, partials or loop rounds ask for it. Since the release after v0.17.1.
+
+```antlers
+{{ aether_asset:css href="/vendor/aether-example/block.css" }}
+```
+
+| Parameter | Value | Effect |
+| --- | --- | --- |
+| `href` | The stylesheet's address | Required. Two addresses are two files, so a query string that differs makes a second link. Spaces around it are ignored. Without an address the tag prints nothing. |
+
+The first call for an address prints `<link rel="stylesheet" href="...">` where it stands, and later calls for the same address print nothing. A page with no call gets no link. Where the site's layout holds `{{ stack:aether_assets }}`, the link is printed there instead: see [Task guide](Task-guide#linking-an-add-ons-stylesheet-once).
+
+| Caching | What happens |
+| --- | --- |
+| Static caching | The stored page holds the link, so a page read from the cache has it too. A `{{ nocache }}` region is built again on each request, so a call inside one can link a file the stored page already links. |
+| `{{ cache }}` tag | A call inside the tag always prints its link in place, even if the page has linked the file already or has the stack, so the stored fragment carries its own link. A page that prints the fragment and also calls the tag elsewhere can link the file twice. |
+| `{{ cache }}` inside `{{ cache }}` | Statamic stops marking the outer fragment as cached once the inner one ends. Put the call before the inner tag, or the outer fragment can be stored without its link. |
+
+A second link to the same address is not downloaded again, so a repeated link costs a line of HTML.
 
 ## Shared classes
 

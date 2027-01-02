@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\Shared;
 
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\Shared\Assets\LinkedAssets;
 
 /**
  * Service provider for the add-on.
@@ -33,6 +34,20 @@ class ServiceProvider extends AddonServiceProvider
         ],
         'publicDirectory' => 'resources/dist',
     ];
+
+    /**
+     * Register the record of linked assets, one per request or queued job.
+     */
+    #[\Override]
+    public function register(): void
+    {
+        // The parent registers nothing this add-on can observe, and is called as Laravel expects
+        // owner: @joshdaugherty, review: 2027-06-28
+        // @pest-mutate-ignore: RemoveMethodCall
+        parent::register();
+
+        $this->app->scoped(LinkedAssets::class);
+    }
 
     /**
      * Boot the add-on once Statamic has booted.

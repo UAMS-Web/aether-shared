@@ -22,7 +22,7 @@ The printed list includes `uams-web/aether-shared`.
 
 Sign in to the Control Panel as a super user and open `/cp/addons`. The page lists Aether Shared with the installed version.
 
-**Note:** the package ships no tags or settings. The Control Panel's Fieldsets screen also lists its shared fieldsets, and their fields reach a form only through a blueprint that imports them.
+**Note:** the package has no settings, and its one template tag prints nothing until a template calls it. The Control Panel's Fieldsets screen also lists its shared fieldsets, and their fields reach a form only through a blueprint that imports them.
 
 ## Go further
 
