@@ -11,7 +11,6 @@ use Statamic\Fields\Field;
 use Statamic\Fields\Fields;
 use Statamic\Fields\Fieldset as FieldsetInstance;
 use Statamic\Fields\Fieldtype;
-use Statamic\Fieldtypes\Group;
 use UAMSWeb\Aether\Shared\ServiceProvider;
 
 covers(ServiceProvider::class);
@@ -119,22 +118,8 @@ function sharedFieldsets(): array
             'host', 'guest', 'writer', 'editor', 'sound_recordist', 'videographer', 'audio_editor',
             'video_editor', 'producer', 'generic_creator',
         ],
-        'uamsweb_post_creator_roles_video' => [
-            'host', 'guest', 'writer', 'sound_recordist', 'videographer', 'audio_editor', 'video_editor',
-            'producer', 'generic_creator',
-        ],
-        'uamsweb_post_creator_video' => [
-            'hide_creator_query', 'creator',
-        ],
         'uamsweb_post_settings' => [
             'creator_person', 'title', 'excerpt', 'excerpt_display_query',
-        ],
-        'uamsweb_post_video_segment' => [
-            'title', 'excerpt', 'transcript', 'digital_source_type', 'about', 'mentions', 'language',
-            'geographic_location', 'geographic_location_content',
-        ],
-        'uamsweb_video_caption' => [
-            'caption_track_source', 'caption_track_file', 'caption_track_url',
         ],
     ];
 }
@@ -276,9 +261,10 @@ it('serves 207 fields in 25 fieldsets', function (): void {
     // 16 leftover shared fields in four more fieldsets (UAMS-Web/aether-shared#81), and the 14 unreferenced
     // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Editors Only" switch replaced
     // the status field and its scheduled date (UAMS-Web/aether-shared#124), and the 22 digital source type
-    // fields in two more fieldsets (UAMS-Web/aether-shared#156)
-    expect(sharedFieldsets())->toHaveCount(24)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(203);
+    // fields in two more fieldsets (UAMS-Web/aether-shared#156), less the map fieldset (UAMS-Web/aether-shared#164) and
+    // the four media fieldsets that moved to `aether-media-embeds` (UAMS-Web/aether-shared#163)
+    expect(sharedFieldsets())->toHaveCount(20)
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(180);
 });
 
 it('accepts the registered MIME type of an MP3 file in the primary audio field', function (): void {
@@ -398,31 +384,7 @@ it('resolves every reference one shared field makes to another', function (): vo
     }
 
     // Expect the walk to have seen the references the move rewrote
-    expect($checked)->toBe(103);
-});
-
-it('resolves every video segment field on a site that has no fieldset of its own', function (): void {
-    // Serve the required package's fieldsets, which its own provider does on a site
-    Fieldset::addNamespace('aether-geography', dirname(__DIR__, 3).'/vendor/uams-web/aether-geography/resources/fieldsets');
-
-    // Expect the site to have no fieldset the segment could fall back on
-    expect(Fieldset::find('digital_source_type'))->toBeNull()
-        ->and(Fieldset::find('digital_source_type_questions'))->toBeNull();
-
-    // Expect every reference to resolve; Statamic throws on the first that does not
-    $contents = sharedFieldsetContents('uamsweb_post_video_segment')['fields'] ?? [];
-    $fields = new Fields(is_array($contents) ? $contents : [])->all();
-    expect($fields->keys()->all())->toBe(sharedFieldsets()['uamsweb_post_video_segment']);
-
-    // Expect the group to open with its preset and every question, which it imports in turn
-    $field = $fields->get('digital_source_type');
-    $group = $field instanceof Field ? $field->fieldtype() : null;
-    $grouped = $group instanceof Group ? $group->fields() : null;
-    if (! $grouped instanceof Fields) {
-        throw new LogicException('The digital source type field is not a group.');
-    }
-    expect($grouped->all()->keys()->all())
-        ->toBe(['preset', ...sharedFieldsets()['digital_source_type_questions']]);
+    expect($checked)->toBe(83);
 });
 
 it('names only field types that Statamic or a required package provides', function (): void {
@@ -458,17 +420,13 @@ it('names no fieldset that an installed package does not serve', function (): vo
         $references = [...$references, ...externalReferences(is_array($fields) ? $fields : [])];
     }
 
-    // Expect the walk to have seen the two references into `aether-geography`, a required package
-    expect($references)->toBe([
-        ['aether-geography', 'uamsweb_creativework_location', 'geographic_location'],
-        ['aether-geography', 'uamsweb_creativework_location', 'geographic_location_content'],
-    ]);
-
-    // Expect the required package to be installed, so its references are resolved here and not skipped
-    $vendor = dirname(__DIR__, 3).'/vendor/uams-web';
-    expect(is_dir($vendor.'/aether-geography/resources/fieldsets'))->toBeTrue();
+    // Expect the walk to have seen no reference into another package, since the video segment that held the two
+    // `aether-geography` references moved to `aether-media-embeds` (UAMS-Web/aether-shared#163)
+    expect($references)->toBe([]);
 
     // Expect each reference into an installed package to resolve; a package that is not installed is skipped
+    $vendor = dirname(__DIR__, 3).'/vendor/uams-web';
+
     expect(unresolvedExternalReferences($references, $vendor))->toBe([]);
 });
 

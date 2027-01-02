@@ -151,3 +151,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. Every repository raises its floor to this constraint. Decided by the repository owner on 2026-12-14.
 
 **Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release and the version in use is on the 6.43 line or later, so the older releases the previous `^6.35` allowed were not tested.
+
+## 2027-01-02: The four media fieldsets and the map fieldset leave this package (UAMS-Web/aether-shared#163, UAMS-Web/aether-shared#164)
+
+**Decision.** `uamsweb_video_caption`, `uamsweb_post_video_segment`, `uamsweb_post_creator_video`, `uamsweb_post_creator_roles_video` and `uamsweb_common_map` are no longer served here. `uams-web/aether-media-embeds` and `uams-web/aether-map-embeds` serve them under their own namespaces.
+
+**Why.** Both add-ons ship their own copies and `aether-page-builder` v0.10.0 and v0.11.0 stopped registering the sets against this package. A search of every default branch in the organization found no `aether-shared::` import of any of the five, and the one locked page builder that still used them (v0.9.1, in `aether-posts`) moved to v0.13.0 with `aether-media-embeds` in `UAMS-Web/aether-posts#267`.
+
+**Consequence.** The requirement on `uams-web/aether-geography` (decision of 2026-12-06) served only the segment fieldset's two location fields, so nothing here needs it any longer; dropping it is a separate change. The next release of this package drops fieldsets, and its notes must say so.
+
+**Companion.** `UAMS-Web/aether-media-embeds#11`, `UAMS-Web/aether-map-embeds#10` and `UAMS-Web/aether-posts#267`.
