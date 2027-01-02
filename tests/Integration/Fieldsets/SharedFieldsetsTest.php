@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use Statamic\Facades\Fieldset;
@@ -254,6 +255,18 @@ function sharedFieldsetContents(string $name): array
     return $found->contents();
 }
 
+/**
+ * The fields of one shared fieldset, with every reference to another field resolved.
+ *
+ * @return Collection<string, Field>
+ */
+function sharedFieldsetFields(string $name): Collection
+{
+    $contents = sharedFieldsetContents($name)['fields'] ?? [];
+
+    return new Fields(is_array($contents) ? $contents : [])->all();
+}
+
 it('serves each shared fieldset under the add-on namespace', function (string $fieldset, array $handles): void {
     // Expect it to be served and to carry exactly the moved handles, in order
     $fields = sharedFieldsetContents($fieldset)['fields'] ?? [];
@@ -284,6 +297,22 @@ it('accepts the registered MIME type of an MP3 file in the primary audio field',
     expect($file['file_type_restrictions'] ?? null)->toBe('mime_types')
         ->and($file['mime_types'] ?? null)->toContain('audio/mpeg')
         ->and($file['mime_types'] ?? null)->not->toContain('audio/ogg');
+});
+
+it('offers the people on every site in the creator person field and in each creator role', function (): void {
+    // Expect the person field to reach entries of other sites, since every `people` entry is on the default
+    // site while posts are on many (UAMS-Web/aether-shared#150)
+    $settings = sharedFieldsetFields('uamsweb_post_settings');
+    $person = $settings->get('creator_person');
+    expect($person instanceof Field ? $person->get('select_across_sites') : null)->toBeTrue();
+
+    // Expect every creator role, which reuses that field, to carry the setting
+    $roles = sharedFieldsetFields('uamsweb_post_creator_roles_all');
+    expect($roles)->not->toBeEmpty();
+    foreach ($roles as $handle => $role) {
+        expect($role->get('select_across_sites'))->toBeTrue("The role {$handle} does not select across sites.")
+            ->and($role->get('collections'))->toBe(['people']);
+    }
 });
 
 /**
