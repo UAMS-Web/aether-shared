@@ -15,6 +15,24 @@ Since v0.2.0. An add-on that gives one asset container its own augmented class, 
 2. Register `AugmentedAssetHook::pipelineHook('<container handle>', YourClass::class)` with `AugmentedAssetHook::registerPipelineHook()`. Pass the asset classes to hook as the second argument when the application has its own subclass of the asset.
 3. A class that implements `ProvidesComputedCreditText` is kept whether it registers before or after the host's credit fallback. A class that does not implement it is replaced by the fallback when the fallback runs after it.
 
+## Linking an add-on's stylesheet once
+
+An add-on that publishes a stylesheet for a block calls the tag in each view that needs the file:
+
+```antlers
+{{ aether_asset:css href="/vendor/aether-example/block.css" }}
+```
+
+The site needs no change: the first call on a page prints the link in place. To collect the links in the page head, add the stack to the site's layout file:
+
+```antlers
+<head>
+    {{ stack:aether_assets }}
+</head>
+```
+
+The tag reads the layout file to see whether the stack is there, because Statamic drops a push to a stack no layout prints. Write the stack in the layout file itself. In a partial of the layout it is not seen, and the links stay in place.
+
 ## Reference
 
 - [Reference](Reference.md): the namespace, the shared classes and the service provider this guide refers to.
