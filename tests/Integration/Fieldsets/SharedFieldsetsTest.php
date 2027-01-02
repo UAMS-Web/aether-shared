@@ -104,9 +104,6 @@ function sharedFieldsets(): array
             'link_text', 'link_url', 'new_window_query', 'link_description', 'link_class', 'text_link_group',
             'optional_text_link_group', 'icon_link_group',
         ],
-        'uamsweb_common_map' => [
-            'map', 'caption', 'height', 'zoom',
-        ],
         'uamsweb_common_status' => [
             'editors_only', 'date', 'password_protected', 'visibility_password',
             'is_password_hashed',
@@ -280,8 +277,8 @@ it('serves 207 fields in 25 fieldsets', function (): void {
     // fields and `pubmed_author_id` (UAMS-Web/aether-shared#90), and less one when the "Editors Only" switch replaced
     // the status field and its scheduled date (UAMS-Web/aether-shared#124), and the 22 digital source type
     // fields in two more fieldsets (UAMS-Web/aether-shared#156)
-    expect(sharedFieldsets())->toHaveCount(25)
-        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(207);
+    expect(sharedFieldsets())->toHaveCount(24)
+        ->and(array_sum(array_map(count(...), sharedFieldsets())))->toBe(203);
 });
 
 it('accepts the registered MIME type of an MP3 file in the primary audio field', function (): void {

@@ -15,7 +15,7 @@ Since v0.3.0. The page-builder fields that two or more add-ons, or an add-on and
 | Fieldsets | Fields |
 | --- | --- |
 | `uamsweb_common` | Text, URL, icon, heading level, genre, subject matter, language and phonetic text, the Bard configurations, and `true_false`. |
-| `uamsweb_common_address`, `uamsweb_common_contact`, `uamsweb_common_link`, `uamsweb_common_map`, `uamsweb_common_block_footer_link` | Address, contact, link, map and footer link fields, and the groups built from them. |
+| `uamsweb_common_address`, `uamsweb_common_contact`, `uamsweb_common_link`, `uamsweb_common_block_footer_link` | Address, contact, link and footer link fields, and the groups built from them. |
 | `uamsweb_common_images`, `uamsweb_common_video`, `uamsweb_video_caption`, `uamsweb_audio_segment_local_file` | Image, logo, video, caption track and audio file fields. |
 | `uamsweb_common_fad`, `uamsweb_common_fad_hours`, `uamsweb_common_fad_hours_rule`, `uamsweb_common_fad_medline` | Faculty and department directory fields, opening hours, the service mode, status and time spans of an hours rule, and the MedlinePlus code fields. |
 | `digital_source_type`, `digital_source_type_questions` | How text, a portrait, an image, audio, video or a document was produced: a group for each kind, holding a preset list and the questions that settle it when no preset fits. Since v0.17.0. |
