@@ -8,11 +8,14 @@ use Statamic\Entries\Collection;
 use Statamic\Entries\Entry;
 use Statamic\Events\ResponseCreated;
 use Statamic\Tags\FluentTag;
+use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
 use Statamic\View\State\StateManager;
 use Statamic\View\View;
 use UAMSWeb\Aether\Shared\Assets\LinkedAssets;
 use UAMSWeb\Aether\Shared\ServiceProvider;
 use UAMSWeb\Aether\Shared\Tags\AetherAsset;
+
+uses(PreventsSavingStacheItemsToDisk::class);
 
 covers(AetherAsset::class, LinkedAssets::class, ServiceProvider::class);
 
