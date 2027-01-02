@@ -16,7 +16,7 @@ It started from the [`UAMS-Web/statamic-addon-template`](https://github.com/UAMS
 composer require uams-web/aether-shared
 ```
 
-The package is not on Packagist yet. Until it is, require it from a path repository, as [the development guide](docs/DEVELOPMENT.md) shows.
+Composer finds the package on [Packagist](https://packagist.org/packages/uams-web/aether-shared), so no repository entry is needed.
 
 ## Development
 
