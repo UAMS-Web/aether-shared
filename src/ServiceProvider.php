@@ -41,6 +41,9 @@ class ServiceProvider extends AddonServiceProvider
     #[\Override]
     public function register(): void
     {
+        // The parent registers nothing this add-on can observe, and is called as Laravel expects
+        // owner: @joshdaugherty, review: 2027-06-28
+        // @pest-mutate-ignore: RemoveMethodCall
         parent::register();
 
         $this->app->scoped(LinkedAssets::class);

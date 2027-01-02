@@ -95,9 +95,15 @@ final class AetherAsset extends Tags
             return false;
         }
 
+        // The view was just found, so its file is read and the cast only narrows the type
+        // owner: @joshdaugherty, review: 2027-06-28
+        // @pest-mutate-ignore: RemoveStringCast
         $source = (string) file_get_contents(view($view)->getPath());
 
-        // Leave commented-out markup out of the search
+        // Leave commented-out markup out of the search. The cast only narrows the type, and
+        // what replaces a comment cannot complete a tag
+        // owner: @joshdaugherty, review: 2027-06-28
+        // @pest-mutate-ignore: RemoveStringCast,EmptyStringToNotEmpty
         $source = (string) preg_replace('/\{\{#.*?#\}\}/s', '', $source);
 
         return preg_match('/\{\{\s*stack:'.self::STACK.'\s*\/?\}\}/', $source) === 1;

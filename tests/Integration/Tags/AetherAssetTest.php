@@ -9,6 +9,7 @@ use Statamic\Entries\Entry;
 use Statamic\Events\ResponseCreated;
 use Statamic\Tags\FluentTag;
 use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
+use Statamic\View\Antlers\Language\Runtime\GlobalRuntimeState;
 use Statamic\View\State\StateManager;
 use Statamic\View\View;
 use UAMSWeb\Aether\Shared\Assets\LinkedAssets;
@@ -135,6 +136,22 @@ it('links in place when a view names a layout it is not rendered in', function (
     // A Blade template goes without the layout Statamic was given
     expect(assetTestTag('/a.css', ['current_layout' => 'aether_asset.layout_stack']))->toBe(assetTestLink('/a.css'));
 });
+
+it('finds the layout as Statamic does before it trusts the stack', function (mixed $layout, string $printed): void {
+    // Stand where a layout is being rendered
+    $before = GlobalRuntimeState::$renderingLayout;
+    GlobalRuntimeState::$renderingLayout = true;
+
+    try {
+        expect(assetTestTag('/a.css', ['current_layout' => $layout]))->toBe($printed);
+    } finally {
+        GlobalRuntimeState::$renderingLayout = $before;
+    }
+})->with([
+    'one found only under layouts/, with the stack' => ['aether_asset_stack', ''],
+    'one that cannot be found' => ['aether_asset.no_such_layout', assetTestLink('/a.css')],
+    'no name at all' => [null, assetTestLink('/a.css')],
+]);
 
 it('prints nothing without an address', function (mixed $href): void {
     expect(assetTestTag($href))->toBe('');

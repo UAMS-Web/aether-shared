@@ -18,7 +18,7 @@ final class LinkedAssets
     /**
      * The linked addresses, by view environment id.
      *
-     * @var array<string, array<string, true>>
+     * @var array<string, list<string>>
      */
     private array $linked = [];
 
@@ -33,11 +33,11 @@ final class LinkedAssets
         $environment = GlobalRuntimeState::$environmentId;
 
         // Report an address seen before without changing anything
-        if (isset($this->linked[$environment][$address])) {
+        if (in_array($address, $this->linked[$environment] ?? [], true)) {
             return false;
         }
 
-        $this->linked[$environment][$address] = true;
+        $this->linked[$environment][] = $address;
 
         return true;
     }
